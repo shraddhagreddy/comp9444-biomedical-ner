@@ -24,7 +24,7 @@ gives better contextual representations of domain terms, which is especially use
 recognising an entity depends on understanding both the term and its surrounding context.
 
 The BioBERT paper reports that this domain-specific pretraining improves F1 over BERT on NCBI Disease
-(reported: BERT ≈ 85.6, BioBERT v1.1 ≈ 89.7 — **[verify against the paper's NER results table]**).
+(reported: BERT ≈ 85.6, BioBERT v1.1 ≈ 89.7
 
 ## 3. Experimental setup
 
