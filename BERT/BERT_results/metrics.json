@@ -1,0 +1,13 @@
+{
+  "model": "bert-base-cased",
+  "seed": 42,
+  "test_metrics": {
+    "test_loss": 0.11279593408107758,
+    "test_precision": 0.8378109452736319,
+    "test_recall": 0.8770833333333333,
+    "test_f1": 0.8569974554707379,
+    "test_runtime": 1.3868,
+    "test_samples_per_second": 677.816,
+    "test_steps_per_second": 42.544
+  }
+}
