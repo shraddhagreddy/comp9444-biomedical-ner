@@ -1,0 +1,133 @@
+{
+  "per_split": {
+    "train": {
+      "abstracts": 593,
+      "mentions": 5145,
+      "unique_mention_strings": 1580,
+      "unique_concepts": 670,
+      "tokens": 136086,
+      "mean_tokens_per_doc": 229.5,
+      "mean_mentions_per_doc": 8.68,
+      "docs_with_no_mentions": 0
+    },
+    "dev": {
+      "abstracts": 100,
+      "mentions": 787,
+      "unique_mention_strings": 347,
+      "unique_concepts": 176,
+      "tokens": 23969,
+      "mean_tokens_per_doc": 239.7,
+      "mean_mentions_per_doc": 7.87,
+      "docs_with_no_mentions": 0
+    },
+    "test": {
+      "abstracts": 100,
+      "mentions": 960,
+      "unique_mention_strings": 404,
+      "unique_concepts": 203,
+      "tokens": 24495,
+      "mean_tokens_per_doc": 245.0,
+      "mean_mentions_per_doc": 9.6,
+      "docs_with_no_mentions": 0
+    },
+    "all": {
+      "abstracts": 793,
+      "mentions": 6892,
+      "unique_mention_strings": 1999,
+      "unique_concepts": 790,
+      "tokens": 184550,
+      "mean_tokens_per_doc": 232.7,
+      "mean_mentions_per_doc": 8.69,
+      "docs_with_no_mentions": 0
+    }
+  },
+  "type_counts": {
+    "train": {
+      "CompositeMention": 115,
+      "DiseaseClass": 769,
+      "Modifier": 1289,
+      "SpecificDisease": 2972,
+      "all": 5145
+    },
+    "dev": {
+      "CompositeMention": 35,
+      "DiseaseClass": 126,
+      "Modifier": 214,
+      "SpecificDisease": 412,
+      "all": 787
+    },
+    "test": {
+      "CompositeMention": 20,
+      "DiseaseClass": 121,
+      "Modifier": 264,
+      "SpecificDisease": 555,
+      "all": 960
+    },
+    "all": {
+      "CompositeMention": 170,
+      "DiseaseClass": 1016,
+      "Modifier": 1767,
+      "SpecificDisease": 3939,
+      "all": 6892
+    }
+  },
+  "overall": {
+    "bio_tag_counts": {
+      "O": 169361,
+      "B-Disease": 6892,
+      "I-Disease": 8297
+    },
+    "bio_tag_percent": {
+      "O": 91.77,
+      "B-Disease": 3.73,
+      "I-Disease": 4.5
+    },
+    "mention_len_tokens_mean": 2.2,
+    "mention_len_tokens_max": 22,
+    "pct_single_token_mentions": 43.1,
+    "pct_mentions_ge_4_tokens": 16.3,
+    "singleton_mention_strings": 1226,
+    "pct_unique_strings_seen_once": 61.3,
+    "test_mentions_unseen_in_train_pct": 37.7,
+    "test_unique_strings_unseen_in_train_pct": 58.4,
+    "test_concepts_unseen_in_train_pct": 33.0,
+    "strings_with_more_than_one_type": 269,
+    "docs_over_512_word_tokens": 5,
+    "composite_concept_ids": 160,
+    "omim_ids": 550,
+    "top20_mentions": {
+      "dm": 176,
+      "apc": 119,
+      "dmd": 115,
+      "ald": 98,
+      "myotonic dystrophy": 98,
+      "breast cancer": 91,
+      "pws": 90,
+      "a-t": 78,
+      "hd": 77,
+      "was": 74,
+      "aniridia": 71,
+      "vhl": 66,
+      "tumor": 65,
+      "cancer": 63,
+      "g6pd deficiency": 60,
+      "pku": 56,
+      "ataxia-telangiectasia": 55,
+      "fap": 54,
+      "ovarian cancer": 47,
+      "duchenne muscular dystrophy": 47
+    },
+    "top10_concepts": {
+      "D009369": 285,
+      "D009223": 284,
+      "D011125": 242,
+      "D000326": 232,
+      "D020388": 167,
+      "D001260": 147,
+      "D011218": 131,
+      "D030342": 129,
+      "D001943": 121,
+      "D014923": 114
+    }
+  }
+}
