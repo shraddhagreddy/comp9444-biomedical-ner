@@ -1,0 +1,11 @@
+{
+  "model": "bert-base-cased",
+  "learning_rate": 5e-05,
+  "epochs": 4,
+  "batch_size": 16,
+  "max_length": 256,
+  "weight_decay": 0.01,
+  "selected_seed": 2,
+  "selection_metric": "development entity-level F1",
+  "checkpoint": "bert_results/matched_seeds/seed-2/best_model"
+}
