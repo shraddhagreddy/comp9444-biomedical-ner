@@ -60,6 +60,8 @@ Notebook: `pubmedbert.ipynb`
 
 ### Learning curves
 
+
+
 - The best checkpoint is at **epoch 2 for all three seeds**.
 - Validation loss rises after epoch 1–2 while training loss keeps falling, but validation F1 holds steady. The model becomes overconfident on its errors without losing entity-level accuracy, which is why checkpoints are selected by F1 rather than by loss.
 - Training loss is almost identical across seeds. Seed-to-seed variation comes from which checkpoint generalises best, not from differences in optimisation.
@@ -121,14 +123,25 @@ Everything else is identical to the final CE configuration (same seeds, hyperpar
 
 *Boundary:* a predicted span that overlaps a gold span but doesn't match it exactly. *False positive:* a predicted span with no overlap with any gold span. *Missed:* a gold span with no overlapping prediction.
 
+**Paired bootstrap on the test set** (10,000 resamples of the 940 test sentences; both models scored on the same resample; differences averaged over the 3 seeds):
+
+| Metric | wCE − CE | 95% CI | P(Δ ≤ 0) |
+|---|---|---|---|
+| Precision | +0.0004 | [−0.0092, +0.0097] | 0.467 |
+| Recall | **+0.0160** | **[+0.0075, +0.0247]** | **0.000** |
+| F1 | +0.0076 | [−0.0007, +0.0160] | 0.037 |
+
+The bootstrap captures uncertainty from test-set sampling only (seed variation is reported separately as ± std). Sentences from the same abstract are correlated, but the IOB files carry no document IDs, so sentences were resampled independently. This makes the intervals somewhat too narrow.
+
+
 
 Note: validation loss values for weighted CE are not comparable to CE, because the weights change the loss scale. Only the F1 curves are comparable.
 
 ### Interpretation
 
-- **Recall improves consistently.** It is higher on all three seeds (+1.6 points on average), and missed entities fall by 25% (83 → 62). This is the expected effect of upweighting entity tokens.
-- **Precision is unchanged on average but less stable.** The std rises from 0.002 to 0.010. False positives increase only modestly (242 → 260, +7%), so the extra recall costs less precision than expected.
-- **F1 does not reliably improve.** The mean test F1 is 0.8 points higher, but almost all of this comes from one seed (seed 1, whose CE run was the weakest). The other two seeds change by less than 0.4 points. On **validation, weighted CE is 1.3 points lower**, so a model chosen on validation would be standard CE.
+- **Recall improves consistently.** It is higher on all three seeds (+1.6 points on average), its bootstrap 95% CI excludes zero ([+0.8, +2.5] points), and missed entities fall by 25% (83 → 62). This is the expected effect of upweighting entity tokens, and it is the one robust result of the experiment.
+- **Precision is unchanged.** The mean difference is +0.04 points with a CI centred on zero, but precision is less stable across seeds (std 0.002 → 0.010). False positives increase only modestly (242 → 260, +7%), so the extra recall costs less precision than expected.
+- **The F1 gain is borderline, not reliable.** The mean test F1 is 0.8 points higher, and the bootstrap CI only just includes zero ([−0.07, +1.6] points). However, three things argue against treating this as a real improvement: (1) almost all of the gain comes from one seed (seed 1, whose CE run was the weakest), and the other two seeds change by less than 0.4 points; (2) the CI is optimistic, because correlated sentences were resampled independently; and (3) on **validation, weighted CE is 1.3 points lower**, so a model chosen on validation would be standard CE.
 - **Boundary errors are barely affected** (266 → 256) and remain the largest error category.
 
 **Conclusion:** class-weighted cross-entropy shifts PubMedBERT's operating point toward recall rather than improving its overall discrimination. Label imbalance is not the main limitation on NCBI Disease. The dominant remaining errors concern span boundaries, which suggests boundary-aware decoding (for example a CRF layer) is a more promising direction than reweighting. Weighted loss may still be preferable in recall-critical settings, such as screening literature for disease mentions, where a missed entity costs more than a false alarm.
