@@ -60,8 +60,6 @@ Notebook: `pubmedbert.ipynb`
 
 ### Learning curves
 
-![PubMedBERT CE learning curves](figures/pubmedbert_ce_curves.png)
-
 - The best checkpoint is at **epoch 2 for all three seeds**.
 - Validation loss rises after epoch 1–2 while training loss keeps falling, but validation F1 holds steady. The model becomes overconfident on its errors without losing entity-level accuracy, which is why checkpoints are selected by F1 rather than by loss.
 - Training loss is almost identical across seeds. Seed-to-seed variation comes from which checkpoint generalises best, not from differences in optimisation.
@@ -123,7 +121,6 @@ Everything else is identical to the final CE configuration (same seeds, hyperpar
 
 *Boundary:* a predicted span that overlaps a gold span but doesn't match it exactly. *False positive:* a predicted span with no overlap with any gold span. *Missed:* a gold span with no overlapping prediction.
 
-![PubMedBERT weighted CE learning curves](figures/pubmedbert_wce_curves.png)
 
 Note: validation loss values for weighted CE are not comparable to CE, because the weights change the loss scale. Only the F1 curves are comparable.
 
