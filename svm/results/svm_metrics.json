@@ -1,0 +1,16 @@
+{
+  "best_C": 0.1,
+  "validation_f1": 0.7489041953663118,
+  "ncbi": {
+    "precision": 0.7266260162601627,
+    "recall": 0.7447916666666666,
+    "f1": 0.73559670781893
+  },
+  "bc5cdr": {
+    "precision": 0.2126280892103677,
+    "recall": 0.3192307692307692,
+    "f1": 0.25524602026049203
+  },
+  "evaluation": "seqeval strict IOB2, entity-level exact match",
+  "ncbi_source": "local PubTator; regex tokenization"
+}
