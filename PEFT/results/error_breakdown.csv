@@ -1,0 +1,3 @@
+model,Correct,Boundary,False positive,Missed
+pubmedbert_lora_r8,2580,251,267,88
+qwen05b_lora_r16,2121,589,610,270

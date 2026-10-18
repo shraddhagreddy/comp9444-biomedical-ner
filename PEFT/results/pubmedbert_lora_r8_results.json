@@ -1,0 +1,44 @@
+[
+  {
+    "model": "pubmedbert_lora_r8",
+    "seed": 42,
+    "trainable": 297219,
+    "trainable_pct": 0.27220057181544727,
+    "test_f1": 0.8564282141070535,
+    "test_p": 0.8238691049085659,
+    "test_r": 0.8916666666666667,
+    "TP": 856,
+    "FP": 183,
+    "FN": 104,
+    "train_time_min": 7.300647640228272,
+    "peak_mem_gb": 1.618035712
+  },
+  {
+    "model": "pubmedbert_lora_r8",
+    "seed": 1,
+    "trainable": 297219,
+    "trainable_pct": 0.27220057181544727,
+    "test_f1": 0.8663640948058497,
+    "test_p": 0.8396871945259042,
+    "test_r": 0.8947916666666667,
+    "TP": 859,
+    "FP": 164,
+    "FN": 101,
+    "train_time_min": 7.396195884545644,
+    "peak_mem_gb": 1.616462848
+  },
+  {
+    "model": "pubmedbert_lora_r8",
+    "seed": 2,
+    "trainable": 297219,
+    "trainable_pct": 0.27220057181544727,
+    "test_f1": 0.8667334669338677,
+    "test_p": 0.834942084942085,
+    "test_r": 0.9010416666666666,
+    "TP": 865,
+    "FP": 171,
+    "FN": 95,
+    "train_time_min": 7.387099281946818,
+    "peak_mem_gb": 1.620067328
+  }
+]
