@@ -1,0 +1,2 @@
+configuration,name,n_estimators,num_leaves,precision,recall,f1,fit_seconds
+fixed_100,fixed_100,100,31,0.6773333333333333,0.6454891994917408,0.6610279765777488,8.1
