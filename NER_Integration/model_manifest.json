@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "team_checkpoint": {
+    "status": "missing_from_supplied_archive",
+    "selection_status": "preferred_candidate_by_saved_validation_f1_not_load_verified",
+    "run": "pubmedbert_lr3e-5_s2",
+    "training_dataset": "NCBI-disease-IOB (cambridgeltl/MTL-Bioinformatics-2016)",
+    "base_model": "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext",
+    "metrics_file": "PubMedBERT/lr3e-5/pubmedbert_lr3e-5_s2_metrics.json",
+    "validation_f1": 0.8788627935723115,
+    "reported_test_f1": 0.8658965344048217,
+    "default_local_directory": "models/pubmedbert_lr3e-5_s2",
+    "original_training_directory": "/content/runs/pubmedbert_lr3e-5_s2",
+    "note": "No supplied team BioBERT or PubMedBERT checkpoint is loadable. The seed42 Drive paths in CrossDataset are different runs and are also absent."
+  },
+  "public_demo": {
+    "model_id": "ugaray96/biobert_ncbi_disease_ner",
+    "revision": "0101c30a86ba06b95bb61d951fac7a8b3d59bc94",
+    "source_kind": "public_ncbi_demo_not_team_checkpoint",
+    "training_dataset": "NCBI disease, as stated by the model publisher",
+    "model_card": "https://huggingface.co/ugaray96/biobert_ncbi_disease_ner/tree/0101c30a86ba06b95bb61d951fac7a8b3d59bc94",
+    "label_map": {"0": "O", "1": "B-Disease", "2": "I-Disease"},
+    "label_map_evidence": "Pinned config: No Disease / Disease / Disease Continuation; publisher README describes Disease as a new mention and Disease Continuation as its continuation.",
+    "license_as_reported": "openrail",
+    "note": "Explicit demo fallback only, never automatically substituted for the team model. No claim that it is the best team model or best public model. First-subword inference is used; the publisher does not document its training alignment code."
+  }
+}

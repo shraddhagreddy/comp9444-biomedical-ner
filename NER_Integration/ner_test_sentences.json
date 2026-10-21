@@ -1,0 +1,23 @@
+{
+  "purpose": "18 authored qualitative examples; no gold labels and no benchmark claims",
+  "sentences": [
+    {"sentence_id": "s001", "text": "The patient was diagnosed with lung cancer.", "focus": "single disease"},
+    {"sentence_id": "s002", "text": "Type 2 diabetes mellitus and hypertension were documented at admission.", "focus": "multiple multiword diseases"},
+    {"sentence_id": "s003", "text": "Mutations in BRCA1 increase the risk of breast cancer and ovarian cancer.", "focus": "disease spans for gene-disease RE; BRCA1 is outside this model's entity types"},
+    {"sentence_id": "s004", "text": "Cystic fibrosis is associated with pathogenic variants in CFTR.", "focus": "gene-disease RE input"},
+    {"sentence_id": "s005", "text": "The study included patients with acute myeloid leukemia (AML).", "focus": "abbreviation and parentheses"},
+    {"sentence_id": "s006", "text": "Alzheimer's disease and Parkinson's disease affect the nervous system.", "focus": "apostrophes"},
+    {"sentence_id": "s007", "text": "No evidence of pneumonia was found on the chest radiograph.", "focus": "negated mention; NER does not determine assertion status"},
+    {"sentence_id": "s008", "text": "Her mother had rheumatoid arthritis, but the patient remained asymptomatic.", "focus": "family-history mention"},
+    {"sentence_id": "s009", "text": "The patient received aspirin after a myocardial infarction.", "focus": "chemical-disease RE input; aspirin requires another recogniser"},
+    {"sentence_id": "s010", "text": "Huntington disease is caused by an expanded CAG repeat in HTT.", "focus": "rare genetic disease"},
+    {"sentence_id": "s011", "text": "Patients with non-small-cell lung cancer were enrolled in the trial.", "focus": "hyphenated boundary"},
+    {"sentence_id": "s012", "text": "Crohn’s disease may coexist with ankylosing spondylitis.", "focus": "Unicode apostrophe"},
+    {"sentence_id": "s013", "text": "The biopsy showed diffuse large B-cell lymphoma.", "focus": "long disease mention"},
+    {"sentence_id": "s014", "text": "Asthma improved, but asthma symptoms returned during winter.", "focus": "repeated entity surface with distinct offsets"},
+    {"sentence_id": "s015", "text": "  The patient has  multiple sclerosis.\n", "focus": "preserve leading spaces, repeated spaces and newline"},
+    {"sentence_id": "s016", "text": "🧬 Familial hypercholesterolemia was confirmed by genetic testing.", "focus": "non-BMP Unicode before a disease; offsets are codepoints"},
+    {"sentence_id": "s017", "text": "The samples were stored at room temperature before sequencing.", "focus": "negative control with no intended disease mention"},
+    {"sentence_id": "s018", "text": "The report discussed Gaucher disease, Fabry disease, and Niemann-Pick disease.", "focus": "disease list and punctuation"}
+  ]
+}
