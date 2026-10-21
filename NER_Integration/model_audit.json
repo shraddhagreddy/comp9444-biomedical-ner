@@ -1,0 +1,249 @@
+{
+  "generated_at_utc": "2026-10-21T13:05:45.868095+00:00",
+  "archive_name": "comp9444-biomedical-ner-main.zip",
+  "archive_sha256": "7c0c152588fd3371ab6dadd3345a0745196f23b183b4848546680c7e8dc64915",
+  "scope": "Full fine-tuned BioBERT/PubMedBERT runs with per-run metrics JSON in the supplied repository",
+  "selection_rule": "Highest saved validation entity F1; test F1 is descriptive and not used for selection",
+  "preferred_candidate": "pubmedbert_lr3e-5_s2",
+  "actually_load_verified_team_model": null,
+  "team_weight_files_in_model_folders": [],
+  "candidates": [
+    {
+      "family": "PubMedBERT",
+      "run": "pubmedbert_lr3e-5_s2",
+      "metrics_file": "PubMedBERT/lr3e-5/pubmedbert_lr3e-5_s2_metrics.json",
+      "metrics_sha256": "2a54f3f4829c1a92743c53db3061cafcd77615ea32e2f6283bce92288458c3a7",
+      "validation_f1": 0.8788627935723115,
+      "reported_test_f1": 0.8658965344048217,
+      "seed": 2,
+      "learning_rate": 3e-05,
+      "checkpoint_load_verified": false,
+      "saved_predictions_recomputed": {
+        "sentences": 940,
+        "gold_entities": 960,
+        "predicted_entities": 1031,
+        "true_positives": 862,
+        "precision": 0.8360814742967992,
+        "recall": 0.8979166666666667,
+        "f1": 0.8658965344048217
+      },
+      "saved_test_metrics_match": true
+    },
+    {
+      "family": "PubMedBERT",
+      "run": "pubmedbert_lr3e-5_s1",
+      "metrics_file": "PubMedBERT/lr3e-5/pubmedbert_lr3e-5_s1_metrics.json",
+      "metrics_sha256": "ef3b43ab153660a6e11f00edfeb433dff9035d69fd0c603357ca1852f895d45b",
+      "validation_f1": 0.8745294855708908,
+      "reported_test_f1": 0.8551165146909828,
+      "seed": 1,
+      "learning_rate": 3e-05,
+      "checkpoint_load_verified": false,
+      "saved_predictions_recomputed": {
+        "sentences": 940,
+        "gold_entities": 960,
+        "predicted_entities": 1014,
+        "true_positives": 844,
+        "precision": 0.8323471400394478,
+        "recall": 0.8791666666666667,
+        "f1": 0.8551165146909828
+      },
+      "saved_test_metrics_match": true
+    },
+    {
+      "family": "PubMedBERT",
+      "run": "pubmedbert_lr5e-5_s1",
+      "metrics_file": "PubMedBERT/lr5e-5/pubmedbert_lr5e-5_s1_metrics.json",
+      "metrics_sha256": "a1be189d13464371e8c2758aaad39a8d684733ca18f1ec3f9b7c5fcffa5209fe",
+      "validation_f1": 0.8735053492762744,
+      "reported_test_f1": 0.8684611477907567,
+      "seed": 1,
+      "learning_rate": 5e-05,
+      "checkpoint_load_verified": false,
+      "saved_predictions_recomputed": {
+        "sentences": 940,
+        "gold_entities": 960,
+        "predicted_entities": 1009,
+        "true_positives": 855,
+        "precision": 0.8473736372646185,
+        "recall": 0.890625,
+        "f1": 0.8684611477907568
+      },
+      "saved_test_metrics_match": true
+    },
+    {
+      "family": "PubMedBERT",
+      "run": "pubmedbert_lr5e-5_s42",
+      "metrics_file": "PubMedBERT/lr5e-5/pubmedbert_lr5e-5_s42_metrics.json",
+      "metrics_sha256": "c760804ad46b22ee3394debd0e7045633ded2e0b7f30926608d208b05d0bb225",
+      "validation_f1": 0.8721147847785403,
+      "reported_test_f1": 0.8655504819888381,
+      "seed": 42,
+      "learning_rate": 5e-05,
+      "checkpoint_load_verified": false,
+      "saved_predictions_recomputed": {
+        "sentences": 940,
+        "gold_entities": 960,
+        "predicted_entities": 1011,
+        "true_positives": 853,
+        "precision": 0.8437190900098912,
+        "recall": 0.8885416666666667,
+        "f1": 0.8655504819888381
+      },
+      "saved_test_metrics_match": true
+    },
+    {
+      "family": "PubMedBERT",
+      "run": "pubmedbert_lr5e-5_s2",
+      "metrics_file": "PubMedBERT/lr5e-5/pubmedbert_lr5e-5_s2_metrics.json",
+      "metrics_sha256": "f8b2f3fd9d6a70adaf9b40a22ff7fa5b113db268a9530a2f2f30dde526c4ce9f",
+      "validation_f1": 0.866210329807094,
+      "reported_test_f1": 0.8821138211382115,
+      "seed": 2,
+      "learning_rate": 5e-05,
+      "checkpoint_load_verified": false,
+      "saved_predictions_recomputed": {
+        "sentences": 940,
+        "gold_entities": 960,
+        "predicted_entities": 1008,
+        "true_positives": 868,
+        "precision": 0.8611111111111112,
+        "recall": 0.9041666666666667,
+        "f1": 0.8821138211382114
+      },
+      "saved_test_metrics_match": true
+    },
+    {
+      "family": "PubMedBERT",
+      "run": "pubmedbert_lr3e-5_s42",
+      "metrics_file": "PubMedBERT/lr3e-5/pubmedbert_lr3e-5_s42_metrics.json",
+      "metrics_sha256": "24dbf166b3c4151341d2fbdc6d8a1565bf4245c8a2c838f807e25fb9551b8f7b",
+      "validation_f1": 0.8660049627791564,
+      "reported_test_f1": 0.8664658634538153,
+      "seed": 42,
+      "learning_rate": 3e-05,
+      "checkpoint_load_verified": false,
+      "saved_predictions_recomputed": {
+        "sentences": 940,
+        "gold_entities": 960,
+        "predicted_entities": 1032,
+        "true_positives": 863,
+        "precision": 0.8362403100775194,
+        "recall": 0.8989583333333333,
+        "f1": 0.8664658634538153
+      },
+      "saved_test_metrics_match": true
+    },
+    {
+      "family": "BioBERT",
+      "run": "biobert_v5_s1",
+      "metrics_file": "BioBERT/rerun/biobert_v5_s1_metrics.json",
+      "metrics_sha256": "29ab7a416e407d16e90271f1c58cf867dce330a257169568427feee55cadb350",
+      "validation_f1": 0.8623052959501557,
+      "reported_test_f1": 0.8757575757575757,
+      "seed": 1,
+      "learning_rate": 3e-05,
+      "checkpoint_load_verified": false,
+      "saved_predictions_recomputed": {
+        "sentences": 940,
+        "gold_entities": 960,
+        "predicted_entities": 1020,
+        "true_positives": 867,
+        "precision": 0.85,
+        "recall": 0.903125,
+        "f1": 0.8757575757575757
+      },
+      "saved_test_metrics_match": true
+    },
+    {
+      "family": "BioBERT",
+      "run": "biobert_v5_s42",
+      "metrics_file": "BioBERT/rerun/biobert_v5_s42_metrics.json",
+      "metrics_sha256": "ab2b130508bd74d34348c4cbfd5192aed4256f4a33335bdd12d2bb6fd7bb751f",
+      "validation_f1": 0.8585669781931464,
+      "reported_test_f1": 0.8878741755454085,
+      "seed": 42,
+      "learning_rate": 3e-05,
+      "checkpoint_load_verified": false,
+      "saved_predictions_recomputed": {
+        "sentences": 940,
+        "gold_entities": 960,
+        "predicted_entities": 1011,
+        "true_positives": 875,
+        "precision": 0.8654797230464887,
+        "recall": 0.9114583333333334,
+        "f1": 0.8878741755454084
+      },
+      "saved_test_metrics_match": true
+    },
+    {
+      "family": "BioBERT",
+      "run": "biobert_v5_s2",
+      "metrics_file": "BioBERT/rerun/biobert_v5_s2_metrics.json",
+      "metrics_sha256": "04669a3d0d8795e7cf534b92ba354ce7f0280af522bafd7f0f4730954a3a90c6",
+      "validation_f1": 0.858560794044665,
+      "reported_test_f1": 0.8766430738119312,
+      "seed": 2,
+      "learning_rate": 3e-05,
+      "checkpoint_load_verified": false,
+      "saved_predictions_recomputed": {
+        "sentences": 940,
+        "gold_entities": 960,
+        "predicted_entities": 1018,
+        "true_positives": 867,
+        "precision": 0.8516699410609038,
+        "recall": 0.903125,
+        "f1": 0.8766430738119313
+      },
+      "saved_test_metrics_match": true
+    },
+    {
+      "family": "BioBERT",
+      "run": "biobert_original_seed42",
+      "metrics_file": "BioBERT/metrics.json",
+      "metrics_sha256": "fd4696aba41f30f27cdf0bac3212ea0635a09b5ef4ea05f2f62fe850f1b52ee5",
+      "validation_f1": 0.85785536159601,
+      "reported_test_f1": 0.8906964921199798,
+      "seed": 42,
+      "learning_rate": 3e-05,
+      "checkpoint_load_verified": false
+    }
+  ],
+  "aggregates": [
+    {
+      "group": "biobert_original_seed42",
+      "n": 1,
+      "mean_validation_f1": 0.85785536159601,
+      "mean_test_f1": 0.8906964921199798,
+      "population_std_test_f1": 0.0
+    },
+    {
+      "group": "biobert_v5",
+      "n": 3,
+      "mean_validation_f1": 0.8598110227293224,
+      "mean_test_f1": 0.8800916083716385,
+      "population_std_test_f1": 0.005514966942285256
+    },
+    {
+      "group": "pubmedbert_lr3e-5",
+      "n": 3,
+      "mean_validation_f1": 0.8731324139741196,
+      "mean_test_f1": 0.8624929708498733,
+      "population_std_test_f1": 0.005221118206510404
+    },
+    {
+      "group": "pubmedbert_lr5e-5",
+      "n": 3,
+      "mean_validation_f1": 0.8706101546206363,
+      "mean_test_f1": 0.8720418169726021,
+      "population_std_test_f1": 0.007220431417704168
+    }
+  ],
+  "limitations": [
+    "Metrics and saved prediction checks do not prove that a trained checkpoint can be loaded.",
+    "No public model is ranked against the team runs on these incomparable reported results.",
+    "Weighted-CE metrics exist as notebook output but separate weighted-CE metrics/weights are absent from the ZIP.",
+    "The PubMedBERT README, later notebook outputs and committed JSON files are not numerically identical; this audit uses the committed per-run JSON and CSV evidence.",
+    "BERT config/tokenizer files are not weights. PEFT adapter weights are absent. The SVM joblib is outside this BERT-family interface and was not executed."
+  ]
+}
