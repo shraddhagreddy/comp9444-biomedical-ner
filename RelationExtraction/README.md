@@ -2,7 +2,7 @@ The goal
 Read a medical abstract and find statements like “this drug caused this disease”. The output is triples such as Famotidine → causes → delirium.
 
 Step 1: Picking the data
-Your team’s main dataset (NCBI) only labels diseases. It has no drugs and no “causes” links, so it can’t teach relation extraction. So we used BC5CDR, which has abstracts where experts marked chemicals, diseases, and which chemical caused which disease. That relation is called CID (chemical-induced disease).
+The main dataset (NCBI) only labels diseases. It has no drugs and no “causes” links, so it can’t teach relation extraction. So we used BC5CDR, which has abstracts where experts marked chemicals, diseases, and which chemical caused which disease. That relation is called CID (chemical-induced disease).
 
 Step 2: Making candidate pairs
 For every sentence, we paired each chemical with each disease in that sentence. Each pair is a question: “does this chemical cause this disease?”
