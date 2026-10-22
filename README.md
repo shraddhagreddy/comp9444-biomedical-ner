@@ -77,6 +77,7 @@ The main metric is **entity-level precision, recall, and F1**: a predicted menti
 
 | NCBI-trained model | BC5CDR entity F1 (%) |
 | --- | ---: |
+| BERT | 62.45 |
 | BioBERT | 67.82 |
 | PubMedBERT | 68.81 |
 | Linear SVM | 25.52 |
