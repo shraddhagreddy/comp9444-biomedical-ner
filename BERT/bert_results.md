@@ -1,7 +1,8 @@
-# BERT Hyperparameter Tuning Results
+# BERT Hyperparameter Tuning Results 
 
 Contains the results of the BERT hyperparameter search for the biomedical named-entity recognition task.
 
+# 1. For NCBI Dataset
 ## Selected configuration
 
 The best-performing configuration was chosen using the development entity-level F1 score.
@@ -13,7 +14,7 @@ The best-performing configuration was chosen using the development entity-level 
 - Max sequence length: `256`
 - Weight decay: `0.01`
 - Selected seed: `2`
-- Best checkpoint: `bert_results/matched_seeds/seed-2/best_model`
+- Results: `BERT_hyperparameters/`
 
 ## Learning-rate sweep
 
@@ -61,3 +62,33 @@ The following outputs are stored in this folder:
 ## Interpretation
 
 The search shows that the `5e-05` learning rate was the strongest candidate in the sweep, while the seed variation indicates that the model is reasonably stable across runs. The best overall performance was obtained with seed `2`.
+
+
+## 2. BC5CDR evaluation — BERT
+
+**Configuration shown in the notebook**
+
+- Model: `bert-base-cased`
+- Learning rate: `5e-05`
+- Epochs: `4`
+- Batch size: `16`
+- Maximum sequence length: `256`
+- Weight decay: `0.01`
+- Seed: `42`
+- Results: `BERT_BC5CDR/`
+
+
+## Results
+**Validation results**
+
+| Precision | Recall | F1 | Validation loss |
+|---:|---:|---:|---:|
+| 0.8292 | 0.8513 | 0.8401 | 0.0651 |
+
+**Test results**
+
+| Precision | Recall | F1 |
+|---:|---:|---:|
+| 0.6824 | 0.5757 | 0.6245 |
+
+The model’s best checkpoint was selected using development F1. The test result is from one run, so no multi-seed mean or standard deviation is available.
