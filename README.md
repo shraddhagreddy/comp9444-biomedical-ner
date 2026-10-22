@@ -13,6 +13,45 @@ This repository investigates **biomedical disease named entity recognition (NER)
 - Explore **LoRA/PEFT** as an alternative to full fine-tuning.
 - Demonstrate how disease NER outputs can support downstream biomedical applications, while documenting the limitations of the available entity types.
 
+## Project Architecture
+
+The following flowchart illustrates the overall project pipeline, including dataset preprocessing, classical and Transformer-based NER models, fine-tuning experiments, cross-dataset evaluation, and downstream relation extraction.
+
+
+flowchart TD
+    A["Biomedical Datasets<br/>NCBI Disease / BC5CDR"]
+    B["Preprocessing<br/>BIO Labels, Tokenisation, Data Splits"]
+
+    A --> B
+
+    B --> C["Classical NER Baselines<br/>Linear SVM / LightGBM"]
+    B --> D["Transformer NER Models<br/>BERT / BioBERT / PubMedBERT"]
+
+    D --> E["Fine-tuning Experiments<br/>Class-weighted Loss / LoRA"]
+
+    C --> F["In-Domain Evaluation<br/>NCBI Disease"]
+    D --> F
+    E --> F
+
+    F --> G["Cross-Dataset Evaluation<br/>BC5CDR Disease"]
+    G --> H["NER Error Analysis<br/>Missed Entities / Boundary Errors / False Positives"]
+
+    A --> I["BC5CDR Gold Entity Annotations"]
+    I --> J["Chemical-Disease Candidate Generation<br/>Same-Sentence Pairs"]
+    J --> K["BiomedBERT Relation Classifier"]
+    K --> L["Relation Extraction Evaluation<br/>Precision / Recall / F1"]
+
+    classDef data fill:#dbeafe,stroke:#60a5fa,color:#172033
+    classDef model fill:#ede9fe,stroke:#a78bfa,color:#172033
+    classDef evaluation fill:#dcfce7,stroke:#4ade80,color:#172033
+    classDef downstream fill:#fef3c7,stroke:#fbbf24,color:#172033
+
+    class A,B,I data
+    class C,D,E,K model
+    class F,G,H,L evaluation
+    class J downstream
+
+
 ## Repository structure
 
 | Directory | Contents |
