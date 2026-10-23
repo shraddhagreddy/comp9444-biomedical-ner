@@ -1,0 +1,21 @@
+id,pmid,type,question,answer,predicted,confidence,exact_match,f1,result
+1,9391879,number,How many German breast/ovarian cancer families were investigated?,45,45,0.459,1,1.0,correct
+2,9391879,number,How many germline mutations were identified in BRCA1?,four,four,0.912,1,1.0,correct
+3,9391879,explanation,Why is the missense mutation thought not to be disease associated?,found in 2. 8% of the general population,2. 8% of the general population,0.119,0,0.833,partially correct
+4,9391879,number,What was the average age of onset in the family with the missense mutation?,51. 2 years,51. 2 years,0.537,1,1.0,correct
+5,9618166,explanation,What are the main features of Pendred syndrome?,early childhood deafness and goiter,early childhood deafness and goiter,0.331,1,1.0,correct
+6,9618166,factoid,To which chromosome region was the PDS gene mapped?,chromosome 7q22-q31. 1,7q22-q31. 1,0.677,0,0.8,partially correct
+7,9618166,factoid,What protein is the PDS gene thought to encode?,a putative sulfate transporter,sulfate transporter,0.555,0,0.8,partially correct
+8,9427148,factoid,The deficiency of which enzyme causes aspartylglucosaminuria?,lysosomal enzyme aspartylglucosaminidase,aspartylglucosaminidase,0.213,0,0.5,partially correct
+9,9427148,factoid,In which country is AGU common because of a founder effect?,Finland,Finland,0.887,1,1.0,correct
+10,9427148,explanation,How can AGU be screened for biochemically?,urine chromatography,urine chromatography,0.579,1,1.0,correct
+11,9771706,factoid,How is Wolfram syndrome inherited?,autosomal recessive,mutated,0.015,0,0.0,incorrect
+12,9771706,factoid,Which novel gene is mutated in Wolfram syndrome families?,WFS1,WFS1,0.697,1,1.0,correct
+13,9771706,factoid,Linkage to markers on which chromosome was confirmed?,chromosome 4p,4p,0.718,0,0.667,partially correct
+14,9703418,factoid,Which infection had the C9-deficient patients suffered from?,meningococcal meningitis,meningococcal meningitis,0.935,1,1.0,correct
+15,9703418,number,At which codon is the nonsense substitution found?,codon 95,95,0.323,0,0.667,partially correct
+16,9620771,factoid,Mutations in which gene cause early-onset obesity and red hair pigmentation?,POMC,POMC,1.024,1,1.0,correct
+17,9620771,explanation,What does the C3804A mutation do?,abolishes POMC translation,abolishes POMC translation,0.776,1,1.0,correct
+18,9843038,factoid,Which enzyme is deficient in hereditary coproporphyria?,coproporphyrinogen oxidase,coproporphyrinogen oxidase,0.244,1,1.0,correct
+19,9843038,number,How many mutations of the CPO gene had been reported in HCP patients before this study?,11,11,0.798,1,1.0,correct
+20,9382108,number,For how many individuals was there a significant disparity between the tests?,six,six,0.606,1,1.0,correct
