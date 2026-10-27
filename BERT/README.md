@@ -8,6 +8,7 @@ This folder contains the project's general-domain BERT token-classification expe
 - `BERT_results_lr(2e-5)/` — experiment using a learning rate of `2e-5`.
 - `BERT_hyperparameters/` — configuration and hyperparameter experiment, including saved predictions and learning-curve output from the notebook.
 - `BERT_BC5CDR/` — saved BERT model and BC5CDR test predictions, errors, learning curves, selected hyperparameters, and seed summary.
+- `BERT_BIORED/` — BioRED training/validation learning curves.
 
 The notebooks contain the training, validation, test evaluation, and prediction-saving steps. Read the configuration cells in the notebook you choose before running it; they define the model name, training settings, and output locations.
 
@@ -34,6 +35,12 @@ The BC5CDR experiment measures cross-dataset transfer: BERT is trained and selec
 `BERT_BC5CDR/` contains the saved model and BC5CDR evaluation artifacts. The recorded configuration is `bert-base-cased`, learning rate `5e-5`, batch size `16`, maximum sequence length `256`, four epochs, weight decay `0.01`, and seed `42`. `best_hyperparameters.json` records development entity-level F1 as the selection metric. `experiment_results.tsv` records the learning-rate comparison, and `training_validation_curves.png` shows the training and validation curves.
 
 The BC5CDR test summary in `seed_results.json` reports **68.24% precision, 57.57% recall, and 62.45% entity-level F1** for seed 42. `test_predictions.tsv` contains sentence text, gold and predicted entities, and gold and predicted BIO tags. `test_errors.tsv` contains error examples. This is a single-seed result, so it is not a multi-seed average like the NCBI result below. The folder contains the saved model and evaluation outputs; use the project's BC5CDR evaluation workflow and the NCBI-trained checkpoint to rerun the cross-dataset evaluation.
+
+## BioRED experiment
+
+BioRED source splits are in `EDA/data/BIORED/` (`Train.PubTator.tsv`, `Dev.PubTator.tsv`, and `Test.PubTator.tsv`). The available BERT artifact is `BERT_BIORED/training_validation_curves.png`, which compares learning rates `2e-5`, `3e-5`, and `5e-5` over four epochs. From the plotted validation entity F1, `3e-5` reaches the highest value at about **0.840 at epoch 4**; `5e-5` peaks at about **0.839 at epoch 3**, and `2e-5` at about **0.835 at epoch 3**. The curves show training loss decreasing while validation loss rises after the first epoch, so checkpoint selection should use validation entity F1 rather than training loss.
+
+The repository currently has no saved BioRED test precision, recall, F1, predictions, or evaluation JSON for this BERT run. Treat the values above as approximate validation-curve readings, not held-out test results. A final BioRED result requires recording test-set entity-level metrics and predictions after selecting the checkpoint using the development split.
 
 ## Evaluation and reported result
 
