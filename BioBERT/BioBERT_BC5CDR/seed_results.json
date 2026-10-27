@@ -1,0 +1,44 @@
+{
+  "config": {
+    "model": "dmis-lab/biobert-base-cased-v1.1",
+    "do_lower_case": false,
+    "learning_rate": 3e-05,
+    "batch_size": 16,
+    "epochs": 4,
+    "max_length": 256,
+    "seed": 42,
+    "weight_decay": 0.01,
+    "data_source": "cambridgeltl/MTL-Bioinformatics-2016 NCBI-disease-IOB"
+  },
+  "seeds": {
+    "42": {
+      "precision": 0.8658051689860835,
+      "recall": 0.9072916666666667,
+      "f1": 0.8860630722278738
+    },
+    "1": {
+      "precision": 0.85,
+      "recall": 0.903125,
+      "f1": 0.8757575757575757
+    },
+    "2": {
+      "precision": 0.8516699410609038,
+      "recall": 0.903125,
+      "f1": 0.8766430738119312
+    }
+  },
+  "summary": {
+    "precision": {
+      "mean": 0.855825036682329,
+      "std": 0.008683286036233922
+    },
+    "recall": {
+      "mean": 0.904513888888889,
+      "std": 0.002405626121623496
+    },
+    "f1": {
+      "mean": 0.8794879072657936,
+      "std": 0.00571144661272367
+    }
+  }
+}
