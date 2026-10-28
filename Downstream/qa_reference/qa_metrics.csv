@@ -1,0 +1,6 @@
+metric,value
+Exact Match (%),65.0
+Token F1 (%),86.3
+correct,13
+partially correct,6
+incorrect,1
