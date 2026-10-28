@@ -13,30 +13,44 @@ This repository investigates **biomedical disease named entity recognition (NER)
 - Explore **LoRA/PEFT** as an alternative to full fine-tuning.
 - Demonstrate how disease NER outputs can support downstream biomedical applications, while documenting the limitations of the available entity types.
 
+
 ## Project Architecture
+
 ```mermaid
 flowchart TD
     A["Biomedical Datasets<br/>NCBI Disease / BC5CDR"]
-    B["Preprocessing<br/>BIO Labels / Tokenisation / Data Splits"]
 
-    A --> B
+    A --> B["Data Preprocessing<br/>BIO Labels / Tokenisation"]
 
-    B --> C["Classical NER Baselines<br/>Linear SVM / LightGBM"]
-    B --> D["Transformer NER Models<br/>BERT / BioBERT / PubMedBERT"]
+    B --> C["Classical NER<br/>SVM / LightGBM"]
+    B --> D["Transformer NER<br/>BERT / BioBERT / PubMedBERT"]
 
-    D --> E["Fine-tuning Experiments<br/>Class-weighted Loss / LoRA"]
+    D --> E["Additional Experiments<br/>Weighted Loss / LoRA"]
 
-    C --> F["In-Domain Evaluation<br/>NCBI Disease"]
+    C --> F["NER Evaluation<br/>Precision / Recall / F1"]
     D --> F
     E --> F
 
-    F --> G["Cross-Dataset Evaluation<br/>BC5CDR Disease"]
-    G --> H["NER Error Analysis<br/>Missed Entities / Boundary Errors / False Positives"]
+    F --> G["Cross-Dataset Evaluation<br/>BC5CDR"]
+    G --> H["NER Error Analysis"]
 
-    A --> I["BC5CDR Gold Entity Annotations"]
-    I --> J["Chemical-Disease Candidate Generation<br/>Same-Sentence Pairs"]
-    J --> K["BiomedBERT Relation Classifier"]
-    K --> L["Relation Extraction Evaluation<br/>Precision / Recall / F1"]
+    A --> I["BC5CDR Gold Annotations"]
+    I --> J["Chemical-Disease Candidate Pairs"]
+    J --> K["BiomedBERT Relation Extraction"]
+    K --> L["RE Evaluation and Error Analysis"]
+
+    A --> M["Biomedical Abstracts"]
+    M --> N["Extractive Question Answering<br/>BioBERT-SQuAD"]
+    O["20 Questions + Reference Answers"] --> N
+    N --> P["QA Evaluation<br/>Exact Match / Token F1"]
+
+    classDef data fill:#dbeafe,stroke:#60a5fa,color:#172033
+    classDef model fill:#ede9fe,stroke:#a78bfa,color:#172033
+    classDef evaluation fill:#dcfce7,stroke:#4ade80,color:#172033
+
+    class A,B,I,M,O data
+    class C,D,E,J,K,N model
+    class F,G,H,L,P evaluation
 ```
 ## Repository structure
 
