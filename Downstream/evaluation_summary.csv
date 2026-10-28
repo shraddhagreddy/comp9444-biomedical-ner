@@ -1,0 +1,18 @@
+model,dataset,task,evaluation_basis,f1,precision,recall,metric,value
+BERT,NCBI Disease,in-domain,three-seed mean,0.842,,,F1,0.842
+BioBERT,NCBI Disease,in-domain,three-seed mean,0.881,,,F1,0.881
+PubMedBERT,NCBI Disease,in-domain,three-seed mean,0.8625,,,F1,0.8625
+SVM,NCBI Disease,in-domain,single experiment,0.73559670781893,0.7266260162601627,0.7447916666666666,F1,0.73559670781893
+SVM,BC5CDR Disease,cross-dataset,single experiment,0.255246020260492,0.2126280892103677,0.3192307692307692,F1,0.255246020260492
+LightGBM,NCBI Disease,in-domain,single experiment,0.641053787047201,0.6774941995359629,0.6083333333333333,F1,0.641053787047201
+LightGBM,BC5CDR Disease,cross-dataset,single experiment,0.3293975174084166,0.4977127172918573,0.2461538461538461,F1,0.3293975174084166
+BioBERT,BC5CDR Disease,cross-dataset,single saved checkpoint,0.6782,0.7013,0.6566,F1,0.6782
+PubMedBERT,BC5CDR Disease,cross-dataset,single saved checkpoint,0.6881,0.7221,0.6572,F1,0.6881
+BiomedBERT RE,BC5CDR CID,relation extraction,gold entities; document-level,0.5792245093346099,0.5913978494623656,0.5675422138836773,F1,0.5792245093346099
+PubMedBERT weighted loss,NCBI Disease,in-domain,three-seed mean,0.8701,,,F1,0.8701
+PubMedBERT LoRA r8,NCBI Disease,in-domain,three-seed mean,0.8631752586155903,,,F1,0.8631752586155903
+BioBERT-SQuAD,20 manual QA questions (8 NCBI Disease abstracts),question answering,small manually annotated evaluation,,,,Exact Match (%),65.0
+BioBERT-SQuAD,20 manual QA questions (8 NCBI Disease abstracts),question answering,small manually annotated evaluation,0.863,,,Token F1 (%),86.3
+BioBERT-SQuAD,20 manual QA questions (8 NCBI Disease abstracts),question answering,small manually annotated evaluation,,,,correct,13.0
+BioBERT-SQuAD,20 manual QA questions (8 NCBI Disease abstracts),question answering,small manually annotated evaluation,,,,partially correct,6.0
+BioBERT-SQuAD,20 manual QA questions (8 NCBI Disease abstracts),question answering,small manually annotated evaluation,,,,incorrect,1.0
