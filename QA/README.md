@@ -1,4 +1,4 @@
-# Biomedical Question Answering - Sudeep 
+# Biomedical Question Answering - Sudeep (Person 1)
 
 Context-based (extractive) question answering on biomedical abstracts. The model reads a question and an abstract, and it picks the answer as a span of text from the abstract.
 
@@ -28,10 +28,13 @@ Each answer is labelled **correct** (EM = 1), **partially correct** (EM = 0 but 
 | File | What it is |
 |---|---|
 | `qa_biomedical.ipynb` | All the code |
-| `questions.csv` | The 50 questions and reference answers |
+| `questions.csv` | The 20 questions and reference answers |
 | `outputs/qa_predictions.csv` | Predicted answer, confidence, EM, F1 and result for every question |
 | `outputs/qa_metrics.csv` | Overall EM, F1 and counts of correct / partial / incorrect |
 | `findings.md` | Results, examples and what we found |
+
+## Results
+Exact Match 66.0%, token F1 83.7% (33 correct, 13 partially correct, 4 incorrect). See `findings.md`.
 
 
 ## How to run
