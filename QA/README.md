@@ -28,7 +28,7 @@ Each answer is labelled **correct** (EM = 1), **partially correct** (EM = 0 but 
 | File | What it is |
 |---|---|
 | `qa_biomedical.ipynb` | All the code |
-| `questions.csv` | The 20 questions and reference answers |
+| `questions.csv` | The 50 questions and reference answers |
 | `outputs/qa_predictions.csv` | Predicted answer, confidence, EM, F1 and result for every question |
 | `outputs/qa_metrics.csv` | Overall EM, F1 and counts of correct / partial / incorrect |
 | `findings.md` | Results, examples and what we found |
