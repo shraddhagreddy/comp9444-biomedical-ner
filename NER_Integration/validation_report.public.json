@@ -1,0 +1,94 @@
+{
+  "generated_at_utc": "2026-11-04T07:27:38.614526+00:00",
+  "status": "passed",
+  "environment": {
+    "python": "3.11.9",
+    "os": "Windows",
+    "machine": "AMD64"
+  },
+  "model": {
+    "model_id": "ugaray96/biobert_ncbi_disease_ner",
+    "revision": "0101c30a86ba06b95bb61d951fac7a8b3d59bc94",
+    "source_kind": "public_ncbi_demo_not_team_checkpoint",
+    "checkpoint_load_verified": true,
+    "training_dataset": "NCBI disease, as stated by the model publisher",
+    "id2label": {
+      "0": "O",
+      "1": "B-Disease",
+      "2": "I-Disease"
+    },
+    "label_map_source": "explicit_override",
+    "missing_weight_keys": [],
+    "unexpected_weight_keys": [],
+    "device": "cpu",
+    "max_length": 256,
+    "stride": 64,
+    "min_confidence": 0.0,
+    "cpu_threads": 4,
+    "alignment": "fast_tokenizer_words_first_subword",
+    "overlap_policy": "whole_word_windows_choose_most_central_context_first_on_ties",
+    "confidence_method": "mean_predicted_label_softmax_over_entity_word_first_subwords",
+    "confidence_calibrated": false,
+    "tokenizer_do_lower_case": false,
+    "versions": {
+      "torch": "2.8.0+cpu",
+      "transformers": "4.57.6",
+      "tokenizers": "0.22.2",
+      "safetensors": "0.6.2",
+      "huggingface-hub": "0.36.2"
+    }
+  },
+  "weight_files": [
+    {
+      "file": "model.safetensors",
+      "bytes": 430915468,
+      "sha256": "ce6af3faaa040fbe0ce726a9e7460bdc29fa499bf4fb89f6cfbdfb23c529ee75"
+    }
+  ],
+  "offline_real_model_rerun": true,
+  "examples_checked": 18,
+  "entity_spans_checked": 25,
+  "all_offsets_equal_original_text_slices": true,
+  "all_re_handoff_payloads_valid": true,
+  "teammate_re_argument_schema_verified": true,
+  "relation_model_executed": false,
+  "saved_prediction_spans_reproduced": true,
+  "max_confidence_difference": 0.0,
+  "empty_and_whitespace_inputs_passed": true,
+  "long_text": {
+    "characters": 3761,
+    "window_count": 4,
+    "tail_mentions": [
+      {
+        "entity_id": "E0001",
+        "label": "Disease",
+        "text": "lung cancer",
+        "start": 3736,
+        "end": 3747,
+        "confidence": 0.99421245
+      },
+      {
+        "entity_id": "E0002",
+        "label": "Disease",
+        "text": "diabetes",
+        "start": 3752,
+        "end": 3760,
+        "confidence": 0.98938519
+      }
+    ]
+  },
+  "unit_tests": {
+    "tests": 43,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "elapsed_seconds": 6.253,
+  "team_checkpoint_inference_verified": false,
+  "not_verified": [
+    "Original model training",
+    "GPU/macOS/Linux execution",
+    "RE model execution or relation accuracy"
+  ],
+  "quality_note": "Real checkpoint inference only. Authored examples have no gold labels and are not an accuracy benchmark. Tiny/scripted fixtures are used only in unit tests. NCBI gold-data evaluation is a separate command."
+}

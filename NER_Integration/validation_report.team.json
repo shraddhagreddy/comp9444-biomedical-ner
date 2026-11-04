@@ -1,0 +1,127 @@
+{
+  "generated_at_utc": "2026-11-04T07:26:42.152240+00:00",
+  "status": "passed",
+  "environment": {
+    "python": "3.11.9",
+    "os": "Windows",
+    "machine": "AMD64"
+  },
+  "model": {
+    "model_id": "biobert_biored_export",
+    "revision": null,
+    "source_kind": "team_repository_checkpoint",
+    "checkpoint_load_verified": true,
+    "training_dataset": "NCBI-disease-IOB, as reported by adjacent metrics.json; BIORED is an export/evaluation folder name",
+    "id2label": {
+      "0": "O",
+      "1": "B-Disease",
+      "2": "I-Disease"
+    },
+    "label_map_source": "checkpoint_config",
+    "missing_weight_keys": [],
+    "unexpected_weight_keys": [],
+    "device": "cpu",
+    "max_length": 256,
+    "stride": 64,
+    "min_confidence": 0.0,
+    "cpu_threads": 4,
+    "alignment": "fast_tokenizer_words_first_subword",
+    "overlap_policy": "whole_word_windows_choose_most_central_context_first_on_ties",
+    "confidence_method": "mean_predicted_label_softmax_over_entity_word_first_subwords",
+    "confidence_calibrated": false,
+    "tokenizer_do_lower_case": false,
+    "versions": {
+      "torch": "2.8.0+cpu",
+      "transformers": "4.57.6",
+      "tokenizers": "0.22.2",
+      "safetensors": "0.6.2",
+      "huggingface-hub": "0.36.2"
+    },
+    "checkpoint_files": [
+      {
+        "file": "model.safetensors",
+        "bytes": 430911284,
+        "sha256": "837015d8562c4bc87216a42e85d2d221ed45fcfbbbaac7d86299c4be93939fcb",
+        "classifier_shapes": {
+          "classifier.bias": [
+            3
+          ],
+          "classifier.weight": [
+            3,
+            768
+          ]
+        }
+      }
+    ],
+    "config_sha256": "150586468481c5e699d830705e0aba0fc984a84375de2a3d475e2d5abe482134",
+    "team_model_name": "biobert_biored_export",
+    "metrics_file": "BioBERT/BioBERT_BIORED/metrics.json",
+    "reported_validation_f1": 0.8603491271820448,
+    "repository_revision": "895acf872a2a94432810d47748d4204a4d6062f1",
+    "expected_weight_hash_verified": true,
+    "selection_rule": "Highest reported NCBI validation F1 among complete registered exports; never use test F1 for selection. File availability is checked first and model loading must still succeed.",
+    "training_provenance": "repository_metadata_reported_not_retrained"
+  },
+  "weight_files": [
+    {
+      "file": "model.safetensors",
+      "bytes": 430911284,
+      "sha256": "837015d8562c4bc87216a42e85d2d221ed45fcfbbbaac7d86299c4be93939fcb",
+      "classifier_shapes": {
+        "classifier.bias": [
+          3
+        ],
+        "classifier.weight": [
+          3,
+          768
+        ]
+      }
+    }
+  ],
+  "offline_real_model_rerun": true,
+  "examples_checked": 18,
+  "entity_spans_checked": 24,
+  "all_offsets_equal_original_text_slices": true,
+  "all_re_handoff_payloads_valid": true,
+  "teammate_re_argument_schema_verified": true,
+  "relation_model_executed": false,
+  "saved_prediction_spans_reproduced": true,
+  "max_confidence_difference": 0.0,
+  "empty_and_whitespace_inputs_passed": true,
+  "long_text": {
+    "characters": 3761,
+    "window_count": 4,
+    "tail_mentions": [
+      {
+        "entity_id": "E0001",
+        "label": "Disease",
+        "text": "lung cancer",
+        "start": 3736,
+        "end": 3747,
+        "confidence": 0.9936519
+      },
+      {
+        "entity_id": "E0002",
+        "label": "Disease",
+        "text": "diabetes",
+        "start": 3752,
+        "end": 3760,
+        "confidence": 0.9813146
+      }
+    ]
+  },
+  "unit_tests": {
+    "tests": 43,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "elapsed_seconds": 2.062,
+  "team_checkpoint_inference_verified": true,
+  "not_verified": [
+    "Original model training",
+    "GPU/macOS/Linux execution",
+    "RE model execution or relation accuracy"
+  ],
+  "quality_note": "Real checkpoint inference only. Authored examples have no gold labels and are not an accuracy benchmark. Tiny/scripted fixtures are used only in unit tests. NCBI gold-data evaluation is a separate command."
+}

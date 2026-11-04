@@ -1,0 +1,86 @@
+{
+  "generated_at_utc": "2026-11-04T07:22:43.140982+00:00",
+  "status": "executed",
+  "model": {
+    "model_id": "biobert_biored_export",
+    "revision": null,
+    "source_kind": "team_repository_checkpoint",
+    "checkpoint_load_verified": true,
+    "training_dataset": "NCBI-disease-IOB, as reported by adjacent metrics.json; BIORED is an export/evaluation folder name",
+    "id2label": {
+      "0": "O",
+      "1": "B-Disease",
+      "2": "I-Disease"
+    },
+    "label_map_source": "checkpoint_config",
+    "missing_weight_keys": [],
+    "unexpected_weight_keys": [],
+    "device": "cpu",
+    "max_length": 256,
+    "stride": 64,
+    "min_confidence": 0.0,
+    "cpu_threads": 4,
+    "alignment": "fast_tokenizer_words_first_subword",
+    "overlap_policy": "whole_word_windows_choose_most_central_context_first_on_ties",
+    "confidence_method": "mean_predicted_label_softmax_over_entity_word_first_subwords",
+    "confidence_calibrated": false,
+    "tokenizer_do_lower_case": false,
+    "versions": {
+      "torch": "2.8.0+cpu",
+      "transformers": "4.57.6",
+      "tokenizers": "0.22.2",
+      "safetensors": "0.6.2",
+      "huggingface-hub": "0.36.2"
+    },
+    "checkpoint_files": [
+      {
+        "file": "model.safetensors",
+        "bytes": 430911284,
+        "sha256": "837015d8562c4bc87216a42e85d2d221ed45fcfbbbaac7d86299c4be93939fcb",
+        "classifier_shapes": {
+          "classifier.bias": [
+            3
+          ],
+          "classifier.weight": [
+            3,
+            768
+          ]
+        }
+      }
+    ],
+    "config_sha256": "150586468481c5e699d830705e0aba0fc984a84375de2a3d475e2d5abe482134",
+    "team_model_name": "biobert_biored_export",
+    "metrics_file": "BioBERT/BioBERT_BIORED/metrics.json",
+    "reported_validation_f1": 0.8603491271820448,
+    "repository_revision": "895acf872a2a94432810d47748d4204a4d6062f1",
+    "expected_weight_hash_verified": true,
+    "selection_rule": "Highest reported NCBI validation F1 among complete registered exports; never use test F1 for selection. File availability is checked first and model loading must still succeed.",
+    "training_provenance": "repository_metadata_reported_not_retrained"
+  },
+  "data_file": "test.tsv",
+  "data_sha256": "8f088ce45dc4746592188f9e69de3d89d87f3bb8f0ed8c4a287d018123fa148d",
+  "sentences": 940,
+  "tokens": 24497,
+  "gold_entities": 960,
+  "predicted_entities": 1006,
+  "true_positives": 875,
+  "precision": 0.8697813121272365,
+  "recall": 0.9114583333333334,
+  "f1": 0.8901322482197355,
+  "metric": "exact_entity_micro_precision_recall_f1",
+  "alignment": "supplied_dataset_words_first_subword_only",
+  "orphan_i_policy": "starts_new_entity_as_in_repository_evaluation",
+  "window_count": 940,
+  "elapsed_seconds": 47.285,
+  "note": "Model inference was executed. No training or test-set-based model selection.",
+  "saved_prediction_comparison": {
+    "file": "predictions.csv",
+    "sha256": "0713fb8f5ac802e29484947b37a336452c34422bd9dfbac5a038972412f751c5",
+    "comparison_format": "entity_surface_lists",
+    "matching_sentences": 940,
+    "matching_tags": null,
+    "all_tags_match": null,
+    "all_entity_surface_lists_match": true,
+    "limitation": "Saved CSV omits BIO tags and span positions. Only ordered mention text lists can be compared; benchmark F1 above uses actual predicted word spans against gold."
+  }
+}

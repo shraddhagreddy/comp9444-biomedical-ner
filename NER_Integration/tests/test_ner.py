@@ -214,7 +214,14 @@ def test_sample_input_validation(tmp_path):
 
 
 def test_cli_missing_team_checkpoint_never_writes_fake_predictions(tmp_path):
-    script = Path(__file__).resolve().parents[1] / "ner_inference.py"
+    import shutil
+    # Isolate the default registry so this stays valid after real team models arrive.
+    source = Path(__file__).resolve().parents[1]
+    component = tmp_path / "NER_Integration"
+    component.mkdir()
+    for name in ("ner_inference.py", "checkpoint_utils.py", "model_manifest.json"):
+        shutil.copy2(source / name, component / name)
+    script = component / "ner_inference.py"
     result = subprocess.run([sys.executable, str(script), "--text", "diabetes",
                              "--output", str(tmp_path / "result.json")], capture_output=True, text=True)
     assert result.returncode == 2

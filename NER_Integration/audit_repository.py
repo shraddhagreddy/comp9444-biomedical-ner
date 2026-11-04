@@ -9,6 +9,13 @@ import json
 from pathlib import Path
 from statistics import mean, pstdev
 
+if __package__:
+    from .checkpoint_utils import (candidate_paths, checkpoint_inventory, inspect_checkpoint,
+                                   lfs_pointer, team_candidates)
+else:
+    from checkpoint_utils import (candidate_paths, checkpoint_inventory, inspect_checkpoint,
+                                  lfs_pointer, team_candidates)
+
 
 def sha256(path: Path) -> str:
     digest = hashlib.sha256()
@@ -51,9 +58,35 @@ def recompute_predictions(path: Path) -> dict:
             "f1": 2 * tp / (n_gold + n_pred) if n_gold + n_pred else 0.0}
 
 
+def verified_checkpoint_evidence(root: Path) -> tuple[str | None, str | None]:
+    """Read prior inference evidence only when its weights/config still match disk."""
+    path = root / "NER_Integration/validation_report.team.json"
+    if not path.is_file():
+        return None, None
+    try:
+        report = json.loads(path.read_text(encoding="utf-8"))
+        if report.get("status") != "passed" or not report.get("team_checkpoint_inference_verified"):
+            return None, None
+        model = report["model"]
+        for candidate in team_candidates():
+            if candidate["name"] != model.get("team_model_name"):
+                continue
+            for directory in candidate_paths(candidate, root):
+                info = inspect_checkpoint(directory, expected_sha256=candidate.get("weights_sha256"),
+                                          verify_hash=True)
+                if (info["status"] == "files_present_not_load_tested"
+                        and info["weight_files"] == model.get("checkpoint_files")
+                        and info["config_sha256"] == model.get("config_sha256")):
+                    return candidate["name"], path.relative_to(root).as_posix()
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    return None, None
+
+
 def audit(root: Path, archive: Path | None = None) -> dict:
     records = []
     weights = []
+    pointers = []
     for family in ("BioBERT", "PubMedBERT"):
         directory = root / family
         if not directory.is_dir():
@@ -61,7 +94,14 @@ def audit(root: Path, archive: Path | None = None) -> dict:
         for path in sorted(directory.rglob("*")):
             if path.is_file() and path.suffix in (".safetensors", ".bin", ".pt", ".pth"):
                 weights.append(path.relative_to(root).as_posix())
+                pointer = lfs_pointer(path)
+                if pointer:
+                    pointers.append({"file": path.relative_to(root).as_posix(), **pointer})
         for path in sorted(directory.rglob("*metrics.json")):
+            # Cross-dataset metrics belong to a different evaluation corpus.
+            relative = path.relative_to(directory)
+            if len(relative.parts) > 1 and relative.parts[0] not in ("rerun", "lr3e-5", "lr5e-5"):
+                continue
             data = json.loads(path.read_text(encoding="utf-8"))
             if "test" not in data:
                 continue
@@ -94,22 +134,27 @@ def audit(root: Path, archive: Path | None = None) -> dict:
                    "mean_test_f1": mean(r["reported_test_f1"] for r in rows),
                    "population_std_test_f1": pstdev(r["reported_test_f1"] for r in rows)}
                   for key, rows in sorted(groups.items())]
+    verified_model, verification_file = verified_checkpoint_evidence(root)
     return {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "archive_name": archive.name if archive else None,
         "archive_sha256": sha256(archive) if archive else None,
-        "scope": "Full fine-tuned BioBERT/PubMedBERT runs with per-run metrics JSON in the supplied repository",
+        "scope": "Saved NCBI BioBERT/PubMedBERT run metrics; cross-dataset folders excluded from ranking",
         "selection_rule": "Highest saved validation entity F1; test F1 is descriptive and not used for selection",
         "preferred_candidate": records[0]["run"] if records else None,
-        "actually_load_verified_team_model": None,
+        "actually_load_verified_team_model": verified_model,
+        "inference_verification_evidence_file": verification_file,
+        "inference_evidence_note": "Saved executed inference evidence checked against current weight/config hashes; this audit itself does not rerun inference.",
         "team_weight_files_in_model_folders": weights,
+        "git_lfs_pointers": pointers,
+        "checkpoint_inventory": checkpoint_inventory(root=root),
         "candidates": records, "aggregates": aggregates,
         "limitations": [
             "Metrics and saved prediction checks do not prove that a trained checkpoint can be loaded.",
             "No public model is ranked against the team runs on these incomparable reported results.",
-            "Weighted-CE metrics exist as notebook output but separate weighted-CE metrics/weights are absent from the ZIP.",
+            "Notebook-only scores do not establish checkpoint identity or loadability.",
             "The PubMedBERT README, later notebook outputs and committed JSON files are not numerically identical; this audit uses the committed per-run JSON and CSV evidence.",
-            "BERT config/tokenizer files are not weights. PEFT adapter weights are absent. The SVM joblib is outside this BERT-family interface and was not executed.",
+            "Git LFS pointers and training_args.bin are not inference weights. Separate inference reports establish actual load verification.",
         ],
     }
 

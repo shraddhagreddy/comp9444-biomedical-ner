@@ -1,0 +1,112 @@
+{
+  "source": "GitHub Desktop local clone",
+  "repository_commit": "895acf872a2a94432810d47748d4204a4d6062f1",
+  "checkpoints": [
+    {
+      "team_model": "biobert_biored_export",
+      "directory": "BioBERT/BioBERT_BIORED/best_model",
+      "status": "files_present_not_load_tested",
+      "issues": [],
+      "weight_files": [
+        {
+          "file": "model.safetensors",
+          "bytes": 430911284,
+          "sha256": "837015d8562c4bc87216a42e85d2d221ed45fcfbbbaac7d86299c4be93939fcb",
+          "classifier_shapes": {
+            "classifier.bias": [
+              3
+            ],
+            "classifier.weight": [
+              3,
+              768
+            ]
+          }
+        }
+      ],
+      "git_lfs_pointers": [],
+      "checkpoint_load_verified": false,
+      "architecture": [
+        "BertForTokenClassification"
+      ],
+      "id2label": {
+        "0": "O",
+        "1": "B-Disease",
+        "2": "I-Disease"
+      },
+      "config_sha256": "150586468481c5e699d830705e0aba0fc984a84375de2a3d475e2d5abe482134",
+      "expected_weight_hash_verified": true
+    },
+    {
+      "team_model": "biobert_bc5cdr_export",
+      "directory": "BioBERT/BioBERT_BC5CDR/best_model",
+      "status": "files_present_not_load_tested",
+      "issues": [],
+      "weight_files": [
+        {
+          "file": "model.safetensors",
+          "bytes": 430911284,
+          "sha256": "8c07206479e587a72ecf57d4a3b8782ce89bfe46d9120751fa09bc7b44066fd7",
+          "classifier_shapes": {
+            "classifier.bias": [
+              3
+            ],
+            "classifier.weight": [
+              3,
+              768
+            ]
+          }
+        }
+      ],
+      "git_lfs_pointers": [],
+      "checkpoint_load_verified": false,
+      "architecture": [
+        "BertForTokenClassification"
+      ],
+      "id2label": {
+        "0": "O",
+        "1": "B-Disease",
+        "2": "I-Disease"
+      },
+      "config_sha256": "150586468481c5e699d830705e0aba0fc984a84375de2a3d475e2d5abe482134",
+      "expected_weight_hash_verified": true
+    },
+    {
+      "team_model": "biobert_cadac_export",
+      "directory": "BioBERT/BioBERT_CADAC/best_model",
+      "status": "files_present_not_load_tested",
+      "issues": [],
+      "weight_files": [
+        {
+          "file": "model.safetensors",
+          "bytes": 430911284,
+          "sha256": "abaa6351166a75beaed187fb367a3165a7d1b4a5a44de0acaa6b80d4adcbedce",
+          "classifier_shapes": {
+            "classifier.bias": [
+              3
+            ],
+            "classifier.weight": [
+              3,
+              768
+            ]
+          }
+        }
+      ],
+      "git_lfs_pointers": [],
+      "checkpoint_load_verified": false,
+      "architecture": [
+        "BertForTokenClassification"
+      ],
+      "id2label": {
+        "0": "O",
+        "1": "B-Disease",
+        "2": "I-Disease"
+      },
+      "config_sha256": "150586468481c5e699d830705e0aba0fc984a84375de2a3d475e2d5abe482134",
+      "expected_weight_hash_verified": true
+    }
+  ],
+  "source_export_directory": "BioBERT/BioBERT_BIORED/best_model",
+  "selected_model": "biobert_biored_export",
+  "selected_checkpoint_load_verified": true,
+  "generated_at_utc": "2026-11-04T07:24:34.735666+00:00"
+}

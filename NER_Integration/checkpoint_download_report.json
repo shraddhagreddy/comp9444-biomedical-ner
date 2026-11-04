@@ -1,0 +1,46 @@
+{
+  "generated_at_utc": "2026-11-04T07:17:35.878694+00:00",
+  "status": "imported_from_local_github_desktop_and_load_verified",
+  "checkpoint_load_verified": true,
+  "team_model": "biobert_biored_export",
+  "repository": {
+    "url": "https://github.com/shraddhagreddy/comp9444-biomedical-ner.git",
+    "revision": "895acf872a2a94432810d47748d4204a4d6062f1"
+  },
+  "checkpoint": {
+    "directory": "C:\\Users\\14578\\Desktop\\comp9444-biomedical-ner-main\\NER_Integration\\models\\biobert_biored_export",
+    "status": "files_present_not_load_tested",
+    "issues": [],
+    "weight_files": [
+      {
+        "file": "model.safetensors",
+        "bytes": 430911284,
+        "sha256": "837015d8562c4bc87216a42e85d2d221ed45fcfbbbaac7d86299c4be93939fcb",
+        "classifier_shapes": {
+          "classifier.bias": [
+            3
+          ],
+          "classifier.weight": [
+            3,
+            768
+          ]
+        }
+      }
+    ],
+    "git_lfs_pointers": [],
+    "checkpoint_load_verified": false,
+    "architecture": [
+      "BertForTokenClassification"
+    ],
+    "id2label": {
+      "0": "O",
+      "1": "B-Disease",
+      "2": "I-Disease"
+    },
+    "config_sha256": "150586468481c5e699d830705e0aba0fc984a84375de2a3d475e2d5abe482134",
+    "expected_weight_hash_verified": true
+  },
+  "acquisition_method": "complete local GitHub Desktop checkout, not an anonymous HTTP download",
+  "source_export_relative_to_repository": "BioBERT/BioBERT_BIORED/best_model",
+  "verification_report": "validation_report.team.json"
+}

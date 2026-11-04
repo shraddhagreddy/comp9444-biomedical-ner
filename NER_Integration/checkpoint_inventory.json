@@ -1,0 +1,178 @@
+{
+  "generated_at_utc": "2026-11-04T07:57:22.347502+00:00",
+  "scope": "Registered team disease NER exports; structural inspection only",
+  "inference_executed": false,
+  "checkpoints": [
+    {
+      "name": "pubmedbert_lr3e-5_s2",
+      "reported_validation_f1": 0.8788627935723115,
+      "training_dataset_reported": "NCBI-disease-IOB, as reported by the repository training notebook",
+      "directory": "NER_Integration/models/pubmedbert_lr3e-5_s2",
+      "status": "missing",
+      "issues": [
+        "Checkpoint directory does not exist."
+      ],
+      "weight_files": [],
+      "git_lfs_pointers": [],
+      "checkpoint_load_verified": false
+    },
+    {
+      "name": "pubmedbert_lr3e-5_s2",
+      "reported_validation_f1": 0.8788627935723115,
+      "training_dataset_reported": "NCBI-disease-IOB, as reported by the repository training notebook",
+      "directory": "NER_Integration/models/pubmedbert_ncbi_seed2",
+      "status": "missing",
+      "issues": [
+        "Checkpoint directory does not exist."
+      ],
+      "weight_files": [],
+      "git_lfs_pointers": [],
+      "checkpoint_load_verified": false
+    },
+    {
+      "name": "biobert_biored_export",
+      "reported_validation_f1": 0.8603491271820448,
+      "training_dataset_reported": "NCBI-disease-IOB, as reported by adjacent metrics.json; BIORED is an export/evaluation folder name",
+      "directory": "BioBERT/BioBERT_BIORED/best_model",
+      "status": "git_lfs_pointer",
+      "issues": [
+        "Git LFS pointers are not model weights. Download the full checkpoint first."
+      ],
+      "weight_files": [],
+      "git_lfs_pointers": [
+        {
+          "file": "model.safetensors",
+          "sha256": "837015d8562c4bc87216a42e85d2d221ed45fcfbbbaac7d86299c4be93939fcb",
+          "size": 430911284
+        }
+      ],
+      "checkpoint_load_verified": false,
+      "architecture": [
+        "BertForTokenClassification"
+      ],
+      "id2label": {
+        "0": "O",
+        "1": "B-Disease",
+        "2": "I-Disease"
+      },
+      "config_sha256": "5f9fffd39c659de6e320f6315edb89ca1b42b409f6c2492e2e727037ab16dc9a"
+    },
+    {
+      "name": "biobert_biored_export",
+      "reported_validation_f1": 0.8603491271820448,
+      "training_dataset_reported": "NCBI-disease-IOB, as reported by adjacent metrics.json; BIORED is an export/evaluation folder name",
+      "directory": "NER_Integration/models/biobert_biored_export",
+      "status": "files_present_not_load_tested",
+      "issues": [],
+      "weight_files": [
+        {
+          "file": "model.safetensors",
+          "bytes": 430911284,
+          "sha256": "837015d8562c4bc87216a42e85d2d221ed45fcfbbbaac7d86299c4be93939fcb",
+          "classifier_shapes": {
+            "classifier.bias": [
+              3
+            ],
+            "classifier.weight": [
+              3,
+              768
+            ]
+          }
+        }
+      ],
+      "git_lfs_pointers": [],
+      "checkpoint_load_verified": false,
+      "architecture": [
+        "BertForTokenClassification"
+      ],
+      "id2label": {
+        "0": "O",
+        "1": "B-Disease",
+        "2": "I-Disease"
+      },
+      "config_sha256": "150586468481c5e699d830705e0aba0fc984a84375de2a3d475e2d5abe482134"
+    },
+    {
+      "name": "biobert_bc5cdr_export",
+      "reported_validation_f1": 0.8569651741293532,
+      "training_dataset_reported": "NCBI-disease-IOB, as reported by adjacent metrics.json; BC5CDR is an export/evaluation folder name",
+      "directory": "BioBERT/BioBERT_BC5CDR/best_model",
+      "status": "git_lfs_pointer",
+      "issues": [
+        "Git LFS pointers are not model weights. Download the full checkpoint first."
+      ],
+      "weight_files": [],
+      "git_lfs_pointers": [
+        {
+          "file": "model.safetensors",
+          "sha256": "8c07206479e587a72ecf57d4a3b8782ce89bfe46d9120751fa09bc7b44066fd7",
+          "size": 430911284
+        }
+      ],
+      "checkpoint_load_verified": false,
+      "architecture": [
+        "BertForTokenClassification"
+      ],
+      "id2label": {
+        "0": "O",
+        "1": "B-Disease",
+        "2": "I-Disease"
+      },
+      "config_sha256": "5f9fffd39c659de6e320f6315edb89ca1b42b409f6c2492e2e727037ab16dc9a"
+    },
+    {
+      "name": "biobert_bc5cdr_export",
+      "reported_validation_f1": 0.8569651741293532,
+      "training_dataset_reported": "NCBI-disease-IOB, as reported by adjacent metrics.json; BC5CDR is an export/evaluation folder name",
+      "directory": "NER_Integration/models/biobert_bc5cdr_export",
+      "status": "missing",
+      "issues": [
+        "Checkpoint directory does not exist."
+      ],
+      "weight_files": [],
+      "git_lfs_pointers": [],
+      "checkpoint_load_verified": false
+    },
+    {
+      "name": "biobert_cadac_export",
+      "reported_validation_f1": 0.8567870485678705,
+      "training_dataset_reported": "NCBI-disease-IOB, as reported by adjacent metrics.json; another BERT export has the same LFS SHA256, so confirm model identity with the owner",
+      "directory": "BioBERT/BioBERT_CADAC/best_model",
+      "status": "git_lfs_pointer",
+      "issues": [
+        "Git LFS pointers are not model weights. Download the full checkpoint first."
+      ],
+      "weight_files": [],
+      "git_lfs_pointers": [
+        {
+          "file": "model.safetensors",
+          "sha256": "abaa6351166a75beaed187fb367a3165a7d1b4a5a44de0acaa6b80d4adcbedce",
+          "size": 430911284
+        }
+      ],
+      "checkpoint_load_verified": false,
+      "architecture": [
+        "BertForTokenClassification"
+      ],
+      "id2label": {
+        "0": "O",
+        "1": "B-Disease",
+        "2": "I-Disease"
+      },
+      "config_sha256": "5f9fffd39c659de6e320f6315edb89ca1b42b409f6c2492e2e727037ab16dc9a"
+    },
+    {
+      "name": "biobert_cadac_export",
+      "reported_validation_f1": 0.8567870485678705,
+      "training_dataset_reported": "NCBI-disease-IOB, as reported by adjacent metrics.json; another BERT export has the same LFS SHA256, so confirm model identity with the owner",
+      "directory": "NER_Integration/models/biobert_cadac_export",
+      "status": "missing",
+      "issues": [
+        "Checkpoint directory does not exist."
+      ],
+      "weight_files": [],
+      "git_lfs_pointers": [],
+      "checkpoint_load_verified": false
+    }
+  ]
+}

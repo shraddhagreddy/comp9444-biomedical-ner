@@ -1,7 +1,104 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
+  "repository": {
+    "url": "https://github.com/shraddhagreddy/comp9444-biomedical-ner.git",
+    "revision": "895acf872a2a94432810d47748d4204a4d6062f1",
+    "revision_evidence": "Commit recorded in the supplied 2026-11-04 GitHub ZIP comment."
+  },
+  "selection_rule": "Highest reported NCBI validation F1 among complete registered exports; never use test F1 for selection. File availability is checked first and model loading must still succeed.",
   "team_checkpoint": {
-    "status": "missing_from_supplied_archive",
+    "status": "loaded_and_verified",
+    "run": "biobert_biored_export",
+    "family": "BioBERT",
+    "training_dataset": "NCBI-disease-IOB, repository training metadata; NCBI dev/test outputs reproduced",
+    "default_local_directory": "models/biobert_biored_export",
+    "repository_directory": "BioBERT/BioBERT_BIORED/best_model",
+    "metrics_file": "BioBERT/BioBERT_BIORED/metrics.json",
+    "weights_sha256": "837015d8562c4bc87216a42e85d2d221ed45fcfbbbaac7d86299c4be93939fcb",
+    "source_repository_revision": "895acf872a2a94432810d47748d4204a4d6062f1",
+    "acquisition": "Imported complete weights from the local GitHub Desktop clone",
+    "validation_f1": 0.8603491271820449,
+    "reproduced_test_f1": 0.8901322482197355,
+    "selection_rule": "Highest saved NCBI validation F1 among the three supplied full BioBERT exports; PubMedBERT weights absent; test F1 not used for selection",
+    "checkpoint_load_verified": true,
+    "offline_examples_reproduced": true
+  },
+  "team_models": [
+    {
+      "name": "pubmedbert_lr3e-5_s2",
+      "family": "PubMedBERT",
+      "training_dataset": "NCBI-disease-IOB, as reported by the repository training notebook",
+      "validation_f1": 0.8788627935723115,
+      "metrics_file": "PubMedBERT/lr3e-5/pubmedbert_lr3e-5_s2_metrics.json",
+      "search_directories": [
+        "NER_Integration/models/pubmedbert_lr3e-5_s2",
+        "NER_Integration/models/pubmedbert_ncbi_seed2"
+      ],
+      "note": "No downloadable export or weight identity is present in the supplied ZIP. A supplied checkpoint must be confirmed by its owner."
+    },
+    {
+      "name": "biobert_biored_export",
+      "family": "BioBERT",
+      "training_dataset": "NCBI-disease-IOB, as reported by adjacent metrics.json; BIORED is an export/evaluation folder name",
+      "validation_f1": 0.8603491271820448,
+      "metrics_file": "BioBERT/BioBERT_BIORED/metrics.json",
+      "search_directories": [
+        "BioBERT/BioBERT_BIORED/best_model",
+        "NER_Integration/models/biobert_biored_export"
+      ],
+      "repository_directory": "BioBERT/BioBERT_BIORED/best_model",
+      "weights_sha256": "837015d8562c4bc87216a42e85d2d221ed45fcfbbbaac7d86299c4be93939fcb",
+      "weights_bytes": 430911284,
+      "do_lower_case": false
+    },
+    {
+      "name": "biobert_bc5cdr_export",
+      "family": "BioBERT",
+      "training_dataset": "NCBI-disease-IOB, as reported by adjacent metrics.json; BC5CDR is an export/evaluation folder name",
+      "validation_f1": 0.8569651741293532,
+      "metrics_file": "BioBERT/BioBERT_BC5CDR/metrics.json",
+      "search_directories": [
+        "BioBERT/BioBERT_BC5CDR/best_model",
+        "NER_Integration/models/biobert_bc5cdr_export"
+      ],
+      "repository_directory": "BioBERT/BioBERT_BC5CDR/best_model",
+      "weights_sha256": "8c07206479e587a72ecf57d4a3b8782ce89bfe46d9120751fa09bc7b44066fd7",
+      "weights_bytes": 430911284,
+      "do_lower_case": false
+    },
+    {
+      "name": "biobert_cadac_export",
+      "family": "BioBERT",
+      "training_dataset": "NCBI-disease-IOB, as reported by adjacent metrics.json; another BERT export has the same LFS SHA256, so confirm model identity with the owner",
+      "validation_f1": 0.8567870485678705,
+      "metrics_file": "BioBERT/BioBERT_CADAC/metrics.json",
+      "search_directories": [
+        "BioBERT/BioBERT_CADAC/best_model",
+        "NER_Integration/models/biobert_cadac_export"
+      ],
+      "repository_directory": "BioBERT/BioBERT_CADAC/best_model",
+      "weights_sha256": "abaa6351166a75beaed187fb367a3165a7d1b4a5a44de0acaa6b80d4adcbedce",
+      "weights_bytes": 430911284,
+      "do_lower_case": false
+    }
+  ],
+  "public_demo": {
+    "model_id": "ugaray96/biobert_ncbi_disease_ner",
+    "revision": "0101c30a86ba06b95bb61d951fac7a8b3d59bc94",
+    "source_kind": "public_ncbi_demo_not_team_checkpoint",
+    "training_dataset": "NCBI disease, as stated by the model publisher",
+    "model_card": "https://huggingface.co/ugaray96/biobert_ncbi_disease_ner/tree/0101c30a86ba06b95bb61d951fac7a8b3d59bc94",
+    "label_map": {
+      "0": "O",
+      "1": "B-Disease",
+      "2": "I-Disease"
+    },
+    "label_map_evidence": "Pinned config: No Disease / Disease / Disease Continuation; publisher README describes Disease as a new mention and Disease Continuation as its continuation.",
+    "license_as_reported": "openrail",
+    "note": "Explicit demo fallback only, never automatically substituted for the team model. No claim that it is the best team model or best public model. First-subword inference is used; the publisher does not document its training alignment code."
+  },
+  "preferred_metric_record_without_export": {
+    "status": "historically_preferred_but_weights_not_supplied",
     "selection_status": "preferred_candidate_by_saved_validation_f1_not_load_verified",
     "run": "pubmedbert_lr3e-5_s2",
     "training_dataset": "NCBI-disease-IOB (cambridgeltl/MTL-Bioinformatics-2016)",
@@ -11,17 +108,6 @@
     "reported_test_f1": 0.8658965344048217,
     "default_local_directory": "models/pubmedbert_lr3e-5_s2",
     "original_training_directory": "/content/runs/pubmedbert_lr3e-5_s2",
-    "note": "No supplied team BioBERT or PubMedBERT checkpoint is loadable. The seed42 Drive paths in CrossDataset are different runs and are also absent."
-  },
-  "public_demo": {
-    "model_id": "ugaray96/biobert_ncbi_disease_ner",
-    "revision": "0101c30a86ba06b95bb61d951fac7a8b3d59bc94",
-    "source_kind": "public_ncbi_demo_not_team_checkpoint",
-    "training_dataset": "NCBI disease, as stated by the model publisher",
-    "model_card": "https://huggingface.co/ugaray96/biobert_ncbi_disease_ner/tree/0101c30a86ba06b95bb61d951fac7a8b3d59bc94",
-    "label_map": {"0": "O", "1": "B-Disease", "2": "I-Disease"},
-    "label_map_evidence": "Pinned config: No Disease / Disease / Disease Continuation; publisher README describes Disease as a new mention and Disease Continuation as its continuation.",
-    "license_as_reported": "openrail",
-    "note": "Explicit demo fallback only, never automatically substituted for the team model. No claim that it is the best team model or best public model. First-subword inference is used; the publisher does not document its training alignment code."
+    "note": "Historical preferred PubMedBERT metric record. Its weights are unavailable; the active integration uses a verified BioBERT export."
   }
 }

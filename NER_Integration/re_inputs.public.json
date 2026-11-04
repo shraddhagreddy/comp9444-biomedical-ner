@@ -1,0 +1,674 @@
+{
+  "schema_version": "1.0",
+  "model": {
+    "model_id": "ugaray96/biobert_ncbi_disease_ner",
+    "revision": "0101c30a86ba06b95bb61d951fac7a8b3d59bc94",
+    "source_kind": "public_ncbi_demo_not_team_checkpoint",
+    "checkpoint_load_verified": true,
+    "training_dataset": "NCBI disease, as stated by the model publisher",
+    "id2label": {
+      "0": "O",
+      "1": "B-Disease",
+      "2": "I-Disease"
+    },
+    "label_map_source": "explicit_override",
+    "missing_weight_keys": [],
+    "unexpected_weight_keys": [],
+    "device": "cpu",
+    "max_length": 256,
+    "stride": 64,
+    "min_confidence": 0.0,
+    "cpu_threads": 4,
+    "alignment": "fast_tokenizer_words_first_subword",
+    "overlap_policy": "whole_word_windows_choose_most_central_context_first_on_ties",
+    "confidence_method": "mean_predicted_label_softmax_over_entity_word_first_subwords",
+    "confidence_calibrated": false,
+    "versions": {
+      "torch": "2.8.0+cpu",
+      "transformers": "4.57.6",
+      "tokenizers": "0.22.2",
+      "safetensors": "0.6.2",
+      "huggingface-hub": "0.36.2"
+    }
+  },
+  "source_examples": "ner_examples.public.json",
+  "source_examples_sha256": "08b12bdb922469fd1c76a4c57764f7fbf615f1277cda191c1d33dafe9801c7a8",
+  "sentences": [
+    {
+      "sentence_id": "s001",
+      "text": "The patient was diagnosed with lung cancer.",
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "label": "Disease",
+          "text": "lung cancer",
+          "start": 31,
+          "end": 42,
+          "confidence": 0.98717147
+        }
+      ],
+      "offset_convention": "zero_based_start_inclusive_end_exclusive_unicode_codepoints"
+    },
+    {
+      "sentence_id": "s002",
+      "text": "Type 2 diabetes mellitus and hypertension were documented at admission.",
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "label": "Disease",
+          "text": "Type 2 diabetes mellitus",
+          "start": 0,
+          "end": 24,
+          "confidence": 0.99769062
+        },
+        {
+          "entity_id": "E0002",
+          "label": "Disease",
+          "text": "hypertension",
+          "start": 29,
+          "end": 41,
+          "confidence": 0.99911147
+        }
+      ],
+      "offset_convention": "zero_based_start_inclusive_end_exclusive_unicode_codepoints"
+    },
+    {
+      "sentence_id": "s003",
+      "text": "Mutations in BRCA1 increase the risk of breast cancer and ovarian cancer.",
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "label": "Disease",
+          "text": "breast cancer",
+          "start": 40,
+          "end": 53,
+          "confidence": 0.99270478
+        },
+        {
+          "entity_id": "E0002",
+          "label": "Disease",
+          "text": "ovarian cancer",
+          "start": 58,
+          "end": 72,
+          "confidence": 0.99928758
+        }
+      ],
+      "offset_convention": "zero_based_start_inclusive_end_exclusive_unicode_codepoints"
+    },
+    {
+      "sentence_id": "s004",
+      "text": "Cystic fibrosis is associated with pathogenic variants in CFTR.",
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "label": "Disease",
+          "text": "Cystic fibrosis",
+          "start": 0,
+          "end": 15,
+          "confidence": 0.9995828
+        }
+      ],
+      "offset_convention": "zero_based_start_inclusive_end_exclusive_unicode_codepoints"
+    },
+    {
+      "sentence_id": "s005",
+      "text": "The study included patients with acute myeloid leukemia (AML).",
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "label": "Disease",
+          "text": "acute myeloid leukemia",
+          "start": 33,
+          "end": 55,
+          "confidence": 0.99633882
+        },
+        {
+          "entity_id": "E0002",
+          "label": "Disease",
+          "text": "AML",
+          "start": 57,
+          "end": 60,
+          "confidence": 0.99855763
+        }
+      ],
+      "offset_convention": "zero_based_start_inclusive_end_exclusive_unicode_codepoints"
+    },
+    {
+      "sentence_id": "s006",
+      "text": "Alzheimer's disease and Parkinson's disease affect the nervous system.",
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "label": "Disease",
+          "text": "Alzheimer's disease",
+          "start": 0,
+          "end": 19,
+          "confidence": 0.99897312
+        },
+        {
+          "entity_id": "E0002",
+          "label": "Disease",
+          "text": "Parkinson's disease",
+          "start": 24,
+          "end": 43,
+          "confidence": 0.99938604
+        }
+      ],
+      "offset_convention": "zero_based_start_inclusive_end_exclusive_unicode_codepoints"
+    },
+    {
+      "sentence_id": "s007",
+      "text": "No evidence of pneumonia was found on the chest radiograph.",
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "label": "Disease",
+          "text": "pneumonia",
+          "start": 15,
+          "end": 24,
+          "confidence": 0.80642223
+        }
+      ],
+      "offset_convention": "zero_based_start_inclusive_end_exclusive_unicode_codepoints"
+    },
+    {
+      "sentence_id": "s008",
+      "text": "Her mother had rheumatoid arthritis, but the patient remained asymptomatic.",
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "label": "Disease",
+          "text": "rheumatoid arthritis",
+          "start": 15,
+          "end": 35,
+          "confidence": 0.9993417
+        }
+      ],
+      "offset_convention": "zero_based_start_inclusive_end_exclusive_unicode_codepoints"
+    },
+    {
+      "sentence_id": "s009",
+      "text": "The patient received aspirin after a myocardial infarction.",
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "label": "Disease",
+          "text": "myocardial infarction",
+          "start": 37,
+          "end": 58,
+          "confidence": 0.99715534
+        }
+      ],
+      "offset_convention": "zero_based_start_inclusive_end_exclusive_unicode_codepoints"
+    },
+    {
+      "sentence_id": "s010",
+      "text": "Huntington disease is caused by an expanded CAG repeat in HTT.",
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "label": "Disease",
+          "text": "Huntington disease",
+          "start": 0,
+          "end": 18,
+          "confidence": 0.99953347
+        }
+      ],
+      "offset_convention": "zero_based_start_inclusive_end_exclusive_unicode_codepoints"
+    },
+    {
+      "sentence_id": "s011",
+      "text": "Patients with non-small-cell lung cancer were enrolled in the trial.",
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "label": "Disease",
+          "text": "non-small-cell lung cancer",
+          "start": 14,
+          "end": 40,
+          "confidence": 0.99867431
+        }
+      ],
+      "offset_convention": "zero_based_start_inclusive_end_exclusive_unicode_codepoints"
+    },
+    {
+      "sentence_id": "s012",
+      "text": "Crohn’s disease may coexist with ankylosing spondylitis.",
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "label": "Disease",
+          "text": "Crohn’s disease",
+          "start": 0,
+          "end": 15,
+          "confidence": 0.99941979
+        },
+        {
+          "entity_id": "E0002",
+          "label": "Disease",
+          "text": "ankylosing spondylitis",
+          "start": 33,
+          "end": 55,
+          "confidence": 0.99977362
+        }
+      ],
+      "offset_convention": "zero_based_start_inclusive_end_exclusive_unicode_codepoints"
+    },
+    {
+      "sentence_id": "s013",
+      "text": "The biopsy showed diffuse large B-cell lymphoma.",
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "label": "Disease",
+          "text": "diffuse large B-cell lymphoma",
+          "start": 18,
+          "end": 47,
+          "confidence": 0.89052058
+        }
+      ],
+      "offset_convention": "zero_based_start_inclusive_end_exclusive_unicode_codepoints"
+    },
+    {
+      "sentence_id": "s014",
+      "text": "Asthma improved, but asthma symptoms returned during winter.",
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "label": "Disease",
+          "text": "Asthma",
+          "start": 0,
+          "end": 6,
+          "confidence": 0.9973911
+        },
+        {
+          "entity_id": "E0002",
+          "label": "Disease",
+          "text": "asthma",
+          "start": 21,
+          "end": 27,
+          "confidence": 0.99856192
+        }
+      ],
+      "offset_convention": "zero_based_start_inclusive_end_exclusive_unicode_codepoints"
+    },
+    {
+      "sentence_id": "s015",
+      "text": "  The patient has  multiple sclerosis.\n",
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "label": "Disease",
+          "text": "multiple sclerosis",
+          "start": 19,
+          "end": 37,
+          "confidence": 0.99945706
+        }
+      ],
+      "offset_convention": "zero_based_start_inclusive_end_exclusive_unicode_codepoints"
+    },
+    {
+      "sentence_id": "s016",
+      "text": "🧬 Familial hypercholesterolemia was confirmed by genetic testing.",
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "label": "Disease",
+          "text": "Familial hypercholesterolemia",
+          "start": 2,
+          "end": 31,
+          "confidence": 0.97234184
+        }
+      ],
+      "offset_convention": "zero_based_start_inclusive_end_exclusive_unicode_codepoints"
+    },
+    {
+      "sentence_id": "s017",
+      "text": "The samples were stored at room temperature before sequencing.",
+      "entities": [],
+      "offset_convention": "zero_based_start_inclusive_end_exclusive_unicode_codepoints"
+    },
+    {
+      "sentence_id": "s018",
+      "text": "The report discussed Gaucher disease, Fabry disease, and Niemann-Pick disease.",
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "label": "Disease",
+          "text": "Gaucher disease",
+          "start": 21,
+          "end": 36,
+          "confidence": 0.99967918
+        },
+        {
+          "entity_id": "E0002",
+          "label": "Disease",
+          "text": "Fabry disease",
+          "start": 38,
+          "end": 51,
+          "confidence": 0.99971899
+        },
+        {
+          "entity_id": "E0003",
+          "label": "Disease",
+          "text": "Niemann-Pick disease",
+          "start": 57,
+          "end": 77,
+          "confidence": 0.9997441
+        }
+      ],
+      "offset_convention": "zero_based_start_inclusive_end_exclusive_unicode_codepoints"
+    }
+  ],
+  "relation_extraction_inputs": [
+    {
+      "text": "The patient was diagnosed with lung cancer.",
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "text": "lung cancer",
+          "start": 31,
+          "end": 42,
+          "confidence": 0.98717147,
+          "type": "Disease"
+        }
+      ],
+      "pmid": "s001"
+    },
+    {
+      "text": "Type 2 diabetes mellitus and hypertension were documented at admission.",
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "text": "Type 2 diabetes mellitus",
+          "start": 0,
+          "end": 24,
+          "confidence": 0.99769062,
+          "type": "Disease"
+        },
+        {
+          "entity_id": "E0002",
+          "text": "hypertension",
+          "start": 29,
+          "end": 41,
+          "confidence": 0.99911147,
+          "type": "Disease"
+        }
+      ],
+      "pmid": "s002"
+    },
+    {
+      "text": "Mutations in BRCA1 increase the risk of breast cancer and ovarian cancer.",
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "text": "breast cancer",
+          "start": 40,
+          "end": 53,
+          "confidence": 0.99270478,
+          "type": "Disease"
+        },
+        {
+          "entity_id": "E0002",
+          "text": "ovarian cancer",
+          "start": 58,
+          "end": 72,
+          "confidence": 0.99928758,
+          "type": "Disease"
+        }
+      ],
+      "pmid": "s003"
+    },
+    {
+      "text": "Cystic fibrosis is associated with pathogenic variants in CFTR.",
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "text": "Cystic fibrosis",
+          "start": 0,
+          "end": 15,
+          "confidence": 0.9995828,
+          "type": "Disease"
+        }
+      ],
+      "pmid": "s004"
+    },
+    {
+      "text": "The study included patients with acute myeloid leukemia (AML).",
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "text": "acute myeloid leukemia",
+          "start": 33,
+          "end": 55,
+          "confidence": 0.99633882,
+          "type": "Disease"
+        },
+        {
+          "entity_id": "E0002",
+          "text": "AML",
+          "start": 57,
+          "end": 60,
+          "confidence": 0.99855763,
+          "type": "Disease"
+        }
+      ],
+      "pmid": "s005"
+    },
+    {
+      "text": "Alzheimer's disease and Parkinson's disease affect the nervous system.",
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "text": "Alzheimer's disease",
+          "start": 0,
+          "end": 19,
+          "confidence": 0.99897312,
+          "type": "Disease"
+        },
+        {
+          "entity_id": "E0002",
+          "text": "Parkinson's disease",
+          "start": 24,
+          "end": 43,
+          "confidence": 0.99938604,
+          "type": "Disease"
+        }
+      ],
+      "pmid": "s006"
+    },
+    {
+      "text": "No evidence of pneumonia was found on the chest radiograph.",
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "text": "pneumonia",
+          "start": 15,
+          "end": 24,
+          "confidence": 0.80642223,
+          "type": "Disease"
+        }
+      ],
+      "pmid": "s007"
+    },
+    {
+      "text": "Her mother had rheumatoid arthritis, but the patient remained asymptomatic.",
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "text": "rheumatoid arthritis",
+          "start": 15,
+          "end": 35,
+          "confidence": 0.9993417,
+          "type": "Disease"
+        }
+      ],
+      "pmid": "s008"
+    },
+    {
+      "text": "The patient received aspirin after a myocardial infarction.",
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "text": "myocardial infarction",
+          "start": 37,
+          "end": 58,
+          "confidence": 0.99715534,
+          "type": "Disease"
+        }
+      ],
+      "pmid": "s009"
+    },
+    {
+      "text": "Huntington disease is caused by an expanded CAG repeat in HTT.",
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "text": "Huntington disease",
+          "start": 0,
+          "end": 18,
+          "confidence": 0.99953347,
+          "type": "Disease"
+        }
+      ],
+      "pmid": "s010"
+    },
+    {
+      "text": "Patients with non-small-cell lung cancer were enrolled in the trial.",
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "text": "non-small-cell lung cancer",
+          "start": 14,
+          "end": 40,
+          "confidence": 0.99867431,
+          "type": "Disease"
+        }
+      ],
+      "pmid": "s011"
+    },
+    {
+      "text": "Crohn’s disease may coexist with ankylosing spondylitis.",
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "text": "Crohn’s disease",
+          "start": 0,
+          "end": 15,
+          "confidence": 0.99941979,
+          "type": "Disease"
+        },
+        {
+          "entity_id": "E0002",
+          "text": "ankylosing spondylitis",
+          "start": 33,
+          "end": 55,
+          "confidence": 0.99977362,
+          "type": "Disease"
+        }
+      ],
+      "pmid": "s012"
+    },
+    {
+      "text": "The biopsy showed diffuse large B-cell lymphoma.",
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "text": "diffuse large B-cell lymphoma",
+          "start": 18,
+          "end": 47,
+          "confidence": 0.89052058,
+          "type": "Disease"
+        }
+      ],
+      "pmid": "s013"
+    },
+    {
+      "text": "Asthma improved, but asthma symptoms returned during winter.",
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "text": "Asthma",
+          "start": 0,
+          "end": 6,
+          "confidence": 0.9973911,
+          "type": "Disease"
+        },
+        {
+          "entity_id": "E0002",
+          "text": "asthma",
+          "start": 21,
+          "end": 27,
+          "confidence": 0.99856192,
+          "type": "Disease"
+        }
+      ],
+      "pmid": "s014"
+    },
+    {
+      "text": "  The patient has  multiple sclerosis.\n",
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "text": "multiple sclerosis",
+          "start": 19,
+          "end": 37,
+          "confidence": 0.99945706,
+          "type": "Disease"
+        }
+      ],
+      "pmid": "s015"
+    },
+    {
+      "text": "🧬 Familial hypercholesterolemia was confirmed by genetic testing.",
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "text": "Familial hypercholesterolemia",
+          "start": 2,
+          "end": 31,
+          "confidence": 0.97234184,
+          "type": "Disease"
+        }
+      ],
+      "pmid": "s016"
+    },
+    {
+      "text": "The samples were stored at room temperature before sequencing.",
+      "entities": [],
+      "pmid": "s017"
+    },
+    {
+      "text": "The report discussed Gaucher disease, Fabry disease, and Niemann-Pick disease.",
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "text": "Gaucher disease",
+          "start": 21,
+          "end": 36,
+          "confidence": 0.99967918,
+          "type": "Disease"
+        },
+        {
+          "entity_id": "E0002",
+          "text": "Fabry disease",
+          "start": 38,
+          "end": 51,
+          "confidence": 0.99971899,
+          "type": "Disease"
+        },
+        {
+          "entity_id": "E0003",
+          "text": "Niemann-Pick disease",
+          "start": 57,
+          "end": 77,
+          "confidence": 0.9997441,
+          "type": "Disease"
+        }
+      ],
+      "pmid": "s018"
+    }
+  ],
+  "chemical_entities_supplied": false,
+  "relation_model_executed": false
+}
