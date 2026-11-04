@@ -19,3 +19,33 @@ id,pmid,type,question,answer
 18,9843038,factoid,Which enzyme is deficient in hereditary coproporphyria?,coproporphyrinogen oxidase
 19,9843038,number,How many mutations of the CPO gene had been reported in HCP patients before this study?,11
 20,9382108,number,For how many individuals was there a significant disparity between the tests?,six
+21,9949209,factoid,Which gene is dysfunctional in Wilson disease?,ATP7B
+22,9949209,factoid,Which dog breed has autosomal recessive copper toxicosis?,Bedlington terriers
+23,9949209,factoid,To which canine chromosome region did the clone containing ATP7B map?,CFA22q11
+24,9563950,explanation,What causes myotonic dystrophy?,a CTG expansion in the 3 untranslated region of the DM gene
+25,9563950,factoid,Which pre-messenger RNA does CUG-BP bind to?,human cardiac troponin T
+26,9563950,factoid,In which tissue was splicing of cTNT disrupted?,DM striated muscle
+27,9443866,number,How many ethnic populations were studied?,10
+28,9443866,number,What percentage of Costa Rican patients had mutations detected by the rapid assays?,76%
+29,9443866,number,How many truncating mutations did protein-truncation testing detect?,92
+30,9700175,number,How many women with hereditary ovarian cancer were enrolled?,207
+31,9700175,factoid,Who were used as controls in the study?,161 of their sisters
+32,9700175,number,What reduction in risk was linked to six or more years of oral contraceptive use?,60 percent reduction
+33,9700175,explanation,What may oral-contraceptive use do for women with BRCA1 or BRCA2 mutations?,reduce the risk of ovarian cancer
+34,9546397,factoid,In which disease is HFE mutated?,hereditary hemochromatosis
+35,9546397,factoid,Which receptor does HFE bind to?,transferrin receptor
+36,9546397,explanation,How does HFE affect the transferrin receptor?,reduces its affinity for iron-loaded transferrin
+37,9702690,factoid,What deletion was found in the ALD gene?,delGAG 291
+38,9702690,factoid,Which treatment was given to patients 1 and 4?,Lorenzos Oil
+39,9702690,factoid,Which imaging method might detect lesions that CT or MRI cannot?,PET
+40,9467011,factoid,Where does the PTEN gene map?,10q23. 3
+41,9467011,number,In how many CD families were PTEN mutations identified?,30 of 37
+42,9467011,factoid,Which exon contains a hot spot for PTEN mutations in Cowden disease?,exon 5
+43,9358014,factoid,Which HFE mutation is likely to cause hereditary hemochromatosis?,Cys282Tyr
+44,9358014,factoid,In which population was the highest Tyr allele frequency found?,Swedes
+45,9358014,number,What was the highest Tyr allele frequency?,7. 5%
+46,9792860,factoid,Mutations in which genes are associated with autosomal recessive Alport syndrome?,COL4A3 or the COL4A4 gene
+47,9792860,number,How many novel mutations were detected?,10
+48,9733027,factoid,Expansion of which repeat usually causes Friedreich ataxia?,GAA trinucleotide repeat
+49,9733027,number,What repeat sizes does the affected son have?,1040 and 540
+50,9733027,explanation,What do the data suggest about how the expansion happens?,expansion occurs in two stages

@@ -8,7 +8,7 @@ Context-based (extractive) question answering on biomedical abstracts. The model
 The tokenizer is loaded with `do_lower_case=False`, because BioBERT is a cased model.
 
 ## Questions
-`questions.csv` has 20 questions written by hand about 8 abstracts from the NCBI Disease test set. Each reference answer is copied exactly from its abstract.
+`questions.csv` has 50 questions written by hand about 18 abstracts from the NCBI Disease test set. Each reference answer is copied exactly from its abstract.
 
 | Column | Meaning |
 |---|---|
@@ -33,13 +33,11 @@ Each answer is labelled **correct** (EM = 1), **partially correct** (EM = 0 but 
 | `outputs/qa_metrics.csv` | Overall EM, F1 and counts of correct / partial / incorrect |
 | `findings.md` | Results, examples and what we found |
 
-## Results
-Exact Match 65.0%, token F1 86.3% (13 correct, 6 partially correct, 1 incorrect). See `findings.md`.
 
 ## How to run
 1. Install the dependencies: `pip install -r requirements.txt`
 2. Open `qa_biomedical.ipynb` from inside the `QA/` folder.
-3. Click **Kernel -> Restart & Run All**. The first run downloads the model (about 430 MB) from Hugging Face. A GPU is not needed.
+3. Click **Kernel -> Restart & Run All**. The first run downloads the model (about 430 MB) from Hugging Face. A GPU is not needed, and the 50 questions take a few minutes on a laptop CPU.
 
 The notebook reads the abstracts from `../EDA/data/ncbi_disease/NCBItestset_corpus.txt`.
 
