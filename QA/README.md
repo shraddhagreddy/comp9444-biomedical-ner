@@ -1,4 +1,4 @@
-# Biomedical Question Answering - Sudeep (Person 1)
+# Biomedical Question Answering - Sudeep 
 
 Context-based (extractive) question answering on biomedical abstracts. The model reads a question and an abstract, and it picks the answer as a span of text from the abstract.
 
