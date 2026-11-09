@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-11-04T07:18:32.535623+00:00",
+  "generated_at_utc": "2026-11-09T05:21:35.544113+00:00",
   "status": "executed",
   "model": {
-    "model_id": "biobert_biored_export",
+    "model_id": "pubmedbert_ncbi_seed42",
     "revision": null,
-    "source_kind": "team_repository_checkpoint",
+    "source_kind": "team_supplied_checkpoint",
     "checkpoint_load_verified": true,
-    "training_dataset": "NCBI-disease-IOB, as reported by adjacent metrics.json; BIORED is an export/evaluation folder name",
+    "training_dataset": "NCBI-disease-IOB, as reported by the pubmedbert_ce_s42_saved notebook export",
     "id2label": {
       "0": "O",
       "1": "B-Disease",
@@ -24,7 +24,7 @@
     "overlap_policy": "whole_word_windows_choose_most_central_context_first_on_ties",
     "confidence_method": "mean_predicted_label_softmax_over_entity_word_first_subwords",
     "confidence_calibrated": false,
-    "tokenizer_do_lower_case": false,
+    "tokenizer_do_lower_case": true,
     "versions": {
       "torch": "2.8.0+cpu",
       "transformers": "4.57.6",
@@ -35,8 +35,8 @@
     "checkpoint_files": [
       {
         "file": "model.safetensors",
-        "bytes": 430911284,
-        "sha256": "837015d8562c4bc87216a42e85d2d221ed45fcfbbbaac7d86299c4be93939fcb",
+        "bytes": 435599164,
+        "sha256": "c9311cf79d7a82888d8cfee30d4b438227af2c2bf1a15e1b7d8cbc645746c277",
         "classifier_shapes": {
           "classifier.bias": [
             3
@@ -48,29 +48,33 @@
         }
       }
     ],
-    "config_sha256": "150586468481c5e699d830705e0aba0fc984a84375de2a3d475e2d5abe482134",
-    "team_model_name": "biobert_biored_export",
-    "metrics_file": "BioBERT/BioBERT_BIORED/metrics.json",
-    "reported_validation_f1": 0.8603491271820448,
-    "repository_revision": "895acf872a2a94432810d47748d4204a4d6062f1",
+    "config_sha256": "8ec3fea81d770f38bb786e35477f87888f923efe6b62290bb89b8eb2555c80dd",
+    "team_model_name": "pubmedbert_ncbi_seed42",
+    "metrics_file": "NER_Integration/ncbi_dev_evaluation.json",
+    "reported_validation_f1": 0.8658764815970056,
+    "repository_revision": null,
     "expected_weight_hash_verified": true,
     "selection_rule": "Highest reported NCBI validation F1 among complete registered exports; never use test F1 for selection. File availability is checked first and model loading must still succeed.",
-    "training_provenance": "repository_metadata_reported_not_retrained"
+    "training_provenance": "notebook_export_reported_not_retrained"
   },
   "data_file": "devel.tsv",
   "data_sha256": "b4e1e7efcc2a35047bf2f3d281648357470e674f555d4a26a0049ac37d59cc61",
   "sentences": 923,
   "tokens": 23969,
   "gold_entities": 787,
-  "predicted_entities": 817,
-  "true_positives": 690,
-  "precision": 0.8445532435740514,
-  "recall": 0.8767471410419314,
-  "f1": 0.8603491271820449,
+  "predicted_entities": 816,
+  "true_positives": 694,
+  "precision": 0.8504901960784313,
+  "recall": 0.8818297331639136,
+  "f1": 0.8658764815970056,
   "metric": "exact_entity_micro_precision_recall_f1",
   "alignment": "supplied_dataset_words_first_subword_only",
   "orphan_i_policy": "starts_new_entity_as_in_repository_evaluation",
   "window_count": 923,
-  "elapsed_seconds": 46.051,
-  "note": "Model inference was executed. No training or test-set-based model selection."
+  "elapsed_seconds": 40.473,
+  "note": "Inference was executed on the supplied checkpoint. Weight/config identity was checked again after registration. No training or test-set-based selection.",
+  "notebook_reference": {
+    "f1_printed_to_four_decimals": 0.8659,
+    "rounding_matches": true
+  }
 }

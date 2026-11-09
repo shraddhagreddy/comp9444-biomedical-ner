@@ -95,7 +95,7 @@ def verify(cache_dir: Path | None, examples: Path, unit_test_report: Path | None
         "long_text": {"characters": len(long_text), "window_count": long_result["window_count"],
                       "tail_mentions": tail_mentions},
         "unit_tests": unit_summary, "elapsed_seconds": round(time.perf_counter() - begin, 3),
-        "team_checkpoint_inference_verified": ner.metadata["source_kind"] == "team_repository_checkpoint",
+        "team_checkpoint_inference_verified": ner.metadata.get("expected_weight_hash_verified", False),
         "not_verified": ["Original model training", "GPU/macOS/Linux execution",
                          "RE model execution or relation accuracy"],
         "quality_note": "Real checkpoint inference only. Authored examples have no gold labels and are not an accuracy benchmark. Tiny/scripted fixtures are used only in unit tests. NCBI gold-data evaluation is a separate command.",

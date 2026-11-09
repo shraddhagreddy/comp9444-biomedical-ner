@@ -8,22 +8,45 @@
   "selection_rule": "Highest reported NCBI validation F1 among complete registered exports; never use test F1 for selection. File availability is checked first and model loading must still succeed.",
   "team_checkpoint": {
     "status": "loaded_and_verified",
-    "run": "biobert_biored_export",
-    "family": "BioBERT",
-    "training_dataset": "NCBI-disease-IOB, repository training metadata; NCBI dev/test outputs reproduced",
-    "default_local_directory": "models/biobert_biored_export",
-    "repository_directory": "BioBERT/BioBERT_BIORED/best_model",
-    "metrics_file": "BioBERT/BioBERT_BIORED/metrics.json",
-    "weights_sha256": "837015d8562c4bc87216a42e85d2d221ed45fcfbbbaac7d86299c4be93939fcb",
-    "source_repository_revision": "895acf872a2a94432810d47748d4204a4d6062f1",
-    "acquisition": "Imported complete weights from the local GitHub Desktop clone",
-    "validation_f1": 0.8603491271820449,
-    "reproduced_test_f1": 0.8901322482197355,
-    "selection_rule": "Highest saved NCBI validation F1 among the three supplied full BioBERT exports; PubMedBERT weights absent; test F1 not used for selection",
+    "run": "pubmedbert_ncbi_seed42",
+    "family": "PubMedBERT",
+    "training_dataset": "NCBI-disease-IOB, as reported by the pubmedbert_ce_s42_saved notebook export",
+    "default_local_directory": "models/pubmedbert_ncbi_seed42",
+    "metrics_file": "NER_Integration/ncbi_dev_evaluation.json",
+    "weights_sha256": "c9311cf79d7a82888d8cfee30d4b438227af2c2bf1a15e1b7d8cbc645746c277",
+    "acquisition": "User-supplied archive of the team notebook export",
+    "source_archive": "pubmedbert_ncbi_seed42.zip",
+    "source_archive_sha256": "3fbd954199738058b67573cded819ca181189ac632844236ea234207e1adf780",
+    "source_notebook": "PubMedBERT/pubmedbert.ipynb",
+    "notebook_run": "pubmedbert_ce_s42_saved",
+    "validation_f1": 0.8658764815970056,
+    "reproduced_test_f1": 0.8655504819888381,
+    "selection_rule": "Highest NCBI validation F1 among complete registered exports. Test F1 is reported separately.",
     "checkpoint_load_verified": true,
     "offline_examples_reproduced": true
   },
   "team_models": [
+    {
+      "name": "pubmedbert_ncbi_seed42",
+      "family": "PubMedBERT",
+      "seed": 42,
+      "base_model": "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext",
+      "training_dataset": "NCBI-disease-IOB, as reported by the pubmedbert_ce_s42_saved notebook export",
+      "validation_f1": 0.8658764815970056,
+      "reported_test_f1": 0.8655504819888381,
+      "metrics_file": "NER_Integration/ncbi_dev_evaluation.json",
+      "search_directories": [
+        "NER_Integration/models/pubmedbert_ncbi_seed42"
+      ],
+      "weights_sha256": "c9311cf79d7a82888d8cfee30d4b438227af2c2bf1a15e1b7d8cbc645746c277",
+      "weights_bytes": 435599164,
+      "do_lower_case": true,
+      "source_kind": "team_supplied_checkpoint",
+      "source_repository_revision": null,
+      "training_provenance": "notebook_export_reported_not_retrained",
+      "source_archive": "pubmedbert_ncbi_seed42.zip",
+      "source_archive_sha256": "3fbd954199738058b67573cded819ca181189ac632844236ea234207e1adf780"
+    },
     {
       "name": "pubmedbert_lr3e-5_s2",
       "family": "PubMedBERT",
@@ -108,6 +131,6 @@
     "reported_test_f1": 0.8658965344048217,
     "default_local_directory": "models/pubmedbert_lr3e-5_s2",
     "original_training_directory": "/content/runs/pubmedbert_lr3e-5_s2",
-    "note": "Historical preferred PubMedBERT metric record. Its weights are unavailable; the active integration uses a verified BioBERT export."
+    "note": "The seed2 run still has no corresponding weights. The supplied archive is the seed42 notebook export."
   }
 }

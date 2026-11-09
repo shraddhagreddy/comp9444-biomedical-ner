@@ -1,37 +1,13 @@
 {
-  "generated_at_utc": "2026-11-04T07:57:22.347502+00:00",
+  "generated_at_utc": "2026-11-09T05:26:37.659834+00:00",
   "status": "passed",
-  "scope": "Team disease NER inference, NCBI gold evaluation and validated RE handoff",
-  "environment": {
-    "python": "3.11.9",
-    "platform": "win32",
-    "device": "cpu",
-    "local_environment": ".venv",
-    "versions": {
-      "torch": "2.8.0+cpu",
-      "transformers": "4.57.6",
-      "tokenizers": "0.22.2",
-      "safetensors": "0.6.2",
-      "huggingface-hub": "0.36.2",
-      "pytest": "8.4.2"
-    }
-  },
-  "unit_tests": {
-    "tests": 43,
-    "failures": 0,
-    "errors": 0,
-    "skipped": 0
-  },
-  "dependency_check": "pip check passed",
-  "team_checkpoint_load_verified": true,
-  "team_model_predictions_generated": true,
-  "team_model_ncbi_evaluation_executed": true,
+  "scope": "Offline team disease NER, NCBI evaluation and RE input validation",
   "team_model": {
-    "model_id": "biobert_biored_export",
+    "model_id": "pubmedbert_ncbi_seed42",
     "revision": null,
-    "source_kind": "team_repository_checkpoint",
+    "source_kind": "team_supplied_checkpoint",
     "checkpoint_load_verified": true,
-    "training_dataset": "NCBI-disease-IOB, as reported by adjacent metrics.json; BIORED is an export/evaluation folder name",
+    "training_dataset": "NCBI-disease-IOB, as reported by the pubmedbert_ce_s42_saved notebook export",
     "id2label": {
       "0": "O",
       "1": "B-Disease",
@@ -49,7 +25,7 @@
     "overlap_policy": "whole_word_windows_choose_most_central_context_first_on_ties",
     "confidence_method": "mean_predicted_label_softmax_over_entity_word_first_subwords",
     "confidence_calibrated": false,
-    "tokenizer_do_lower_case": false,
+    "tokenizer_do_lower_case": true,
     "versions": {
       "torch": "2.8.0+cpu",
       "transformers": "4.57.6",
@@ -60,8 +36,8 @@
     "checkpoint_files": [
       {
         "file": "model.safetensors",
-        "bytes": 430911284,
-        "sha256": "837015d8562c4bc87216a42e85d2d221ed45fcfbbbaac7d86299c4be93939fcb",
+        "bytes": 435599164,
+        "sha256": "c9311cf79d7a82888d8cfee30d4b438227af2c2bf1a15e1b7d8cbc645746c277",
         "classifier_shapes": {
           "classifier.bias": [
             3
@@ -73,76 +49,135 @@
         }
       }
     ],
-    "config_sha256": "150586468481c5e699d830705e0aba0fc984a84375de2a3d475e2d5abe482134",
-    "team_model_name": "biobert_biored_export",
-    "metrics_file": "BioBERT/BioBERT_BIORED/metrics.json",
-    "reported_validation_f1": 0.8603491271820448,
-    "repository_revision": "895acf872a2a94432810d47748d4204a4d6062f1",
+    "config_sha256": "8ec3fea81d770f38bb786e35477f87888f923efe6b62290bb89b8eb2555c80dd",
+    "team_model_name": "pubmedbert_ncbi_seed42",
+    "metrics_file": "NER_Integration/ncbi_dev_evaluation.json",
+    "reported_validation_f1": 0.8658764815970056,
+    "repository_revision": null,
     "expected_weight_hash_verified": true,
     "selection_rule": "Highest reported NCBI validation F1 among complete registered exports; never use test F1 for selection. File availability is checked first and model loading must still succeed.",
-    "training_provenance": "repository_metadata_reported_not_retrained"
+    "training_provenance": "notebook_export_reported_not_retrained"
   },
-  "default_examples": {
-    "file": "ner_examples.json",
-    "team_copy": "ner_examples.team.json",
-    "sentences": 18,
-    "disease_spans": 24,
-    "offline_outputs_reproduced": true,
-    "max_confidence_difference": 0.0
+  "unit_tests": {
+    "tests": 43,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "dependency_check": "pip check passed",
+  "checkpoint_acquisition": {
+    "generated_at_utc": "2026-11-09T05:26:37.655534+00:00",
+    "source": "User-supplied copy of team notebook export",
+    "archive": "pubmedbert_ncbi_seed42.zip",
+    "archive_bytes": 404510175,
+    "archive_sha256": "3fbd954199738058b67573cded819ca181189ac632844236ea234207e1adf780",
+    "files": {
+      "config.json": {
+        "bytes": 838,
+        "sha256": "8ec3fea81d770f38bb786e35477f87888f923efe6b62290bb89b8eb2555c80dd"
+      },
+      "tokenizer_config.json": {
+        "bytes": 379,
+        "sha256": "9f0c2c65a70ea18113ffa2e717103e7210ea826e7acc3442b69b346686b55a48"
+      },
+      "tokenizer.json": {
+        "bytes": 706122,
+        "sha256": "4b54faeca741878c5893e837b215b005e8a96464a0224a254931f30c445c217c"
+      },
+      "model.safetensors": {
+        "bytes": 435599164,
+        "sha256": "c9311cf79d7a82888d8cfee30d4b438227af2c2bf1a15e1b7d8cbc645746c277"
+      }
+    },
+    "omitted_training_file": "training_args.bin",
+    "notebook": "PubMedBERT/pubmedbert.ipynb",
+    "notebook_sha256": "cb828352710ed7e153f2795cf390bf257249b83ca5698c75785678cdecdd1592",
+    "notebook_run": "pubmedbert_ce_s42_saved",
+    "notebook_export_directory": "/content/drive/MyDrive/9444_ckpts/pubmedbert_ncbi_seed42",
+    "installed_directory": "NER_Integration/models/pubmedbert_ncbi_seed42",
+    "checkpoint_load_verified": true
   },
   "ncbi_development": {
     "sentences": 923,
     "gold_entities": 787,
-    "precision": 0.8445532435740514,
-    "recall": 0.8767471410419314,
-    "f1": 0.8603491271820449
+    "precision": 0.8504901960784313,
+    "recall": 0.8818297331639136,
+    "f1": 0.8658764815970056
   },
   "ncbi_test": {
     "sentences": 940,
     "gold_entities": 960,
-    "precision": 0.8697813121272365,
-    "recall": 0.9114583333333334,
-    "f1": 0.8901322482197355,
-    "saved_prediction_comparison": {
-      "file": "predictions.csv",
-      "sha256": "0713fb8f5ac802e29484947b37a336452c34422bd9dfbac5a038972412f751c5",
-      "comparison_format": "entity_surface_lists",
-      "matching_sentences": 940,
-      "matching_tags": null,
-      "all_tags_match": null,
-      "all_entity_surface_lists_match": true,
-      "limitation": "Saved CSV omits BIO tags and span positions. Only ordered mention text lists can be compared; benchmark F1 above uses actual predicted word spans against gold."
-    }
+    "precision": 0.8437190900098912,
+    "recall": 0.8885416666666667,
+    "f1": 0.8655504819888381
   },
   "saved_export_metrics_reproduced": true,
-  "teammate_re_interface": {
-    "argument_fields": [
-      "text",
-      "entities",
-      "pmid"
-    ],
-    "entity_type_field": "type",
-    "actual_notebook_candidate_builder_test_passed": true,
-    "all_24_entity_offsets_match_original_text": true,
-    "chemical_recognition_included": false,
-    "re_model_execution_verified": false
+  "notebook_metrics": {
+    "run": "pubmedbert_ce_s42_saved",
+    "development_f1_rounded": 0.8659,
+    "development_f1_matches_to_four_decimals": true,
+    "test": {
+      "precision": 0.8437190900098912,
+      "recall": 0.8885416666666667,
+      "f1": 0.8655504819888381
+    },
+    "test_precision_recall_f1_match": true,
+    "note": "The export rerun in the notebook is separate from the committed seed42 and seed2 CSV metric records."
   },
-  "historical_public_demo": {
-    "file": "ner_examples.public.json",
+  "model_comparison": {
+    "criterion": "Highest NCBI development F1 among complete registered checkpoints",
+    "selected": "pubmedbert_ncbi_seed42",
+    "pubmedbert_ncbi_seed42": {
+      "development": {
+        "sentences": 923,
+        "gold_entities": 787,
+        "precision": 0.8504901960784313,
+        "recall": 0.8818297331639136,
+        "f1": 0.8658764815970056
+      },
+      "test": {
+        "sentences": 940,
+        "gold_entities": 960,
+        "precision": 0.8437190900098912,
+        "recall": 0.8885416666666667,
+        "f1": 0.8655504819888381
+      }
+    },
+    "biobert_biored_export": {
+      "development": {
+        "sentences": 923,
+        "gold_entities": 787,
+        "precision": 0.8445532435740514,
+        "recall": 0.8767471410419314,
+        "f1": 0.8603491271820449
+      },
+      "test": {
+        "sentences": 940,
+        "gold_entities": 960,
+        "precision": 0.8697813121272365,
+        "recall": 0.9114583333333334,
+        "f1": 0.8901322482197355
+      }
+    }
+  },
+  "default_examples": {
+    "file": "ner_examples.json",
     "sentences": 18,
     "disease_spans": 25,
-    "offline_rerun_report": "validation_report.public.json",
-    "used_as_current_default": false
+    "offline_outputs_reproduced": true,
+    "max_confidence_difference": 0.0,
+    "all_offsets_match_original_text": true
   },
-  "checkpoint_acquisition": {
-    "method": "local GitHub Desktop checkout",
-    "source_report": "checkpoint_acquisition_report.json",
-    "repository_commit": "895acf872a2a94432810d47748d4204a4d6062f1",
-    "selected_export": "BioBERT/BioBERT_BIORED/best_model"
+  "teammate_re_interface": {
+    "output_file": "re_inputs.team.json",
+    "payloads_valid": true,
+    "chemical_entities_supplied": false,
+    "relation_model_executed": false
   },
   "limitations": [
-    "Preferred PubMedBERT metric record has no available checkpoint",
-    "Original training and GPU/non-Windows execution not rerun",
-    "Chemical recognition, entity linking and trained RE/QA execution are separate components"
+    "Seed2 weights are a separate unavailable export",
+    "Original model training",
+    "GPU/macOS/Linux execution",
+    "RE model execution or relation accuracy"
   ]
 }

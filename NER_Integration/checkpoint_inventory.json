@@ -1,8 +1,43 @@
 {
-  "generated_at_utc": "2026-11-04T07:57:22.347502+00:00",
+  "generated_at_utc": "2026-11-09T05:26:38.260268+00:00",
   "scope": "Registered team disease NER exports; structural inspection only",
   "inference_executed": false,
   "checkpoints": [
+    {
+      "name": "pubmedbert_ncbi_seed42",
+      "reported_validation_f1": 0.8658764815970056,
+      "training_dataset_reported": "NCBI-disease-IOB, as reported by the pubmedbert_ce_s42_saved notebook export",
+      "directory": "NER_Integration/models/pubmedbert_ncbi_seed42",
+      "status": "files_present_not_load_tested",
+      "issues": [],
+      "weight_files": [
+        {
+          "file": "model.safetensors",
+          "bytes": 435599164,
+          "sha256": "c9311cf79d7a82888d8cfee30d4b438227af2c2bf1a15e1b7d8cbc645746c277",
+          "classifier_shapes": {
+            "classifier.bias": [
+              3
+            ],
+            "classifier.weight": [
+              3,
+              768
+            ]
+          }
+        }
+      ],
+      "git_lfs_pointers": [],
+      "checkpoint_load_verified": false,
+      "architecture": [
+        "BertForTokenClassification"
+      ],
+      "id2label": {
+        "0": "O",
+        "1": "B-Disease",
+        "2": "I-Disease"
+      },
+      "config_sha256": "8ec3fea81d770f38bb786e35477f87888f923efe6b62290bb89b8eb2555c80dd"
+    },
     {
       "name": "pubmedbert_lr3e-5_s2",
       "reported_validation_f1": 0.8788627935723115,

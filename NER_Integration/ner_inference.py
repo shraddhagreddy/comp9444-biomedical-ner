@@ -176,7 +176,7 @@ class DiseaseNER:
                 raise CheckpointError(f"{checkpoint_info['status']}: " + "; ".join(checkpoint_info["issues"]))
             if candidate:
                 hash_verified = checkpoint_info.get("expected_weight_hash_verified", False)
-                source_kind = ("team_repository_checkpoint" if hash_verified
+                source_kind = (candidate.get("source_kind", "team_repository_checkpoint") if hash_verified
                                else "team_checkpoint_path_identity_unverified")
                 training_data = candidate["training_dataset"]
         try:
@@ -253,10 +253,10 @@ class DiseaseNER:
             self.metadata.update(
                 team_model_name=candidate["name"], metrics_file=candidate["metrics_file"],
                 reported_validation_f1=candidate.get("validation_f1"),
-                repository_revision=manifest["repository"]["revision"],
+                repository_revision=candidate.get("source_repository_revision", manifest["repository"]["revision"]),
                 expected_weight_hash_verified=checkpoint_info.get("expected_weight_hash_verified", False),
                 selection_rule=manifest["selection_rule"] if default_team else "explicit_model_selection",
-                training_provenance="repository_metadata_reported_not_retrained")
+                training_provenance=candidate.get("training_provenance", "repository_metadata_reported_not_retrained"))
 
     def _classify_encoding(self, enc, words: list[Word]) -> tuple[list[tuple[str, float]], int]:
         windows = word_windows(words, self.max_length - 2, self.stride)

@@ -1,112 +1,32 @@
 {
-  "source": "GitHub Desktop local clone",
-  "repository_commit": "895acf872a2a94432810d47748d4204a4d6062f1",
-  "checkpoints": [
-    {
-      "team_model": "biobert_biored_export",
-      "directory": "BioBERT/BioBERT_BIORED/best_model",
-      "status": "files_present_not_load_tested",
-      "issues": [],
-      "weight_files": [
-        {
-          "file": "model.safetensors",
-          "bytes": 430911284,
-          "sha256": "837015d8562c4bc87216a42e85d2d221ed45fcfbbbaac7d86299c4be93939fcb",
-          "classifier_shapes": {
-            "classifier.bias": [
-              3
-            ],
-            "classifier.weight": [
-              3,
-              768
-            ]
-          }
-        }
-      ],
-      "git_lfs_pointers": [],
-      "checkpoint_load_verified": false,
-      "architecture": [
-        "BertForTokenClassification"
-      ],
-      "id2label": {
-        "0": "O",
-        "1": "B-Disease",
-        "2": "I-Disease"
-      },
-      "config_sha256": "150586468481c5e699d830705e0aba0fc984a84375de2a3d475e2d5abe482134",
-      "expected_weight_hash_verified": true
+  "generated_at_utc": "2026-11-09T05:26:37.655534+00:00",
+  "source": "User-supplied copy of team notebook export",
+  "archive": "pubmedbert_ncbi_seed42.zip",
+  "archive_bytes": 404510175,
+  "archive_sha256": "3fbd954199738058b67573cded819ca181189ac632844236ea234207e1adf780",
+  "files": {
+    "config.json": {
+      "bytes": 838,
+      "sha256": "8ec3fea81d770f38bb786e35477f87888f923efe6b62290bb89b8eb2555c80dd"
     },
-    {
-      "team_model": "biobert_bc5cdr_export",
-      "directory": "BioBERT/BioBERT_BC5CDR/best_model",
-      "status": "files_present_not_load_tested",
-      "issues": [],
-      "weight_files": [
-        {
-          "file": "model.safetensors",
-          "bytes": 430911284,
-          "sha256": "8c07206479e587a72ecf57d4a3b8782ce89bfe46d9120751fa09bc7b44066fd7",
-          "classifier_shapes": {
-            "classifier.bias": [
-              3
-            ],
-            "classifier.weight": [
-              3,
-              768
-            ]
-          }
-        }
-      ],
-      "git_lfs_pointers": [],
-      "checkpoint_load_verified": false,
-      "architecture": [
-        "BertForTokenClassification"
-      ],
-      "id2label": {
-        "0": "O",
-        "1": "B-Disease",
-        "2": "I-Disease"
-      },
-      "config_sha256": "150586468481c5e699d830705e0aba0fc984a84375de2a3d475e2d5abe482134",
-      "expected_weight_hash_verified": true
+    "tokenizer_config.json": {
+      "bytes": 379,
+      "sha256": "9f0c2c65a70ea18113ffa2e717103e7210ea826e7acc3442b69b346686b55a48"
     },
-    {
-      "team_model": "biobert_cadac_export",
-      "directory": "BioBERT/BioBERT_CADAC/best_model",
-      "status": "files_present_not_load_tested",
-      "issues": [],
-      "weight_files": [
-        {
-          "file": "model.safetensors",
-          "bytes": 430911284,
-          "sha256": "abaa6351166a75beaed187fb367a3165a7d1b4a5a44de0acaa6b80d4adcbedce",
-          "classifier_shapes": {
-            "classifier.bias": [
-              3
-            ],
-            "classifier.weight": [
-              3,
-              768
-            ]
-          }
-        }
-      ],
-      "git_lfs_pointers": [],
-      "checkpoint_load_verified": false,
-      "architecture": [
-        "BertForTokenClassification"
-      ],
-      "id2label": {
-        "0": "O",
-        "1": "B-Disease",
-        "2": "I-Disease"
-      },
-      "config_sha256": "150586468481c5e699d830705e0aba0fc984a84375de2a3d475e2d5abe482134",
-      "expected_weight_hash_verified": true
+    "tokenizer.json": {
+      "bytes": 706122,
+      "sha256": "4b54faeca741878c5893e837b215b005e8a96464a0224a254931f30c445c217c"
+    },
+    "model.safetensors": {
+      "bytes": 435599164,
+      "sha256": "c9311cf79d7a82888d8cfee30d4b438227af2c2bf1a15e1b7d8cbc645746c277"
     }
-  ],
-  "source_export_directory": "BioBERT/BioBERT_BIORED/best_model",
-  "selected_model": "biobert_biored_export",
-  "selected_checkpoint_load_verified": true,
-  "generated_at_utc": "2026-11-04T07:24:34.735666+00:00"
+  },
+  "omitted_training_file": "training_args.bin",
+  "notebook": "PubMedBERT/pubmedbert.ipynb",
+  "notebook_sha256": "cb828352710ed7e153f2795cf390bf257249b83ca5698c75785678cdecdd1592",
+  "notebook_run": "pubmedbert_ce_s42_saved",
+  "notebook_export_directory": "/content/drive/MyDrive/9444_ckpts/pubmedbert_ncbi_seed42",
+  "installed_directory": "NER_Integration/models/pubmedbert_ncbi_seed42",
+  "checkpoint_load_verified": true
 }

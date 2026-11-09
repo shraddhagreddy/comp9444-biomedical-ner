@@ -1,11 +1,11 @@
 {
-  "generated_at_utc": "2026-11-04T07:27:32.207126+00:00",
-  "archive_name": "comp9444-biomedical-ner-main (1).zip",
-  "archive_sha256": "08711f4ab9e0628fa3956352a2f937a6dc5a122f07e5cbcf5f72ae2abcf602bd",
+  "generated_at_utc": "2026-11-09T05:26:38.752315+00:00",
+  "archive_name": null,
+  "archive_sha256": null,
   "scope": "Saved NCBI BioBERT/PubMedBERT run metrics; cross-dataset folders excluded from ranking",
   "selection_rule": "Highest saved validation entity F1; test F1 is descriptive and not used for selection",
   "preferred_candidate": "pubmedbert_lr3e-5_s2",
-  "actually_load_verified_team_model": "biobert_biored_export",
+  "actually_load_verified_team_model": "pubmedbert_ncbi_seed42",
   "inference_verification_evidence_file": "NER_Integration/validation_report.team.json",
   "inference_evidence_note": "Saved executed inference evidence checked against current weight/config hashes; this audit itself does not rerun inference.",
   "team_weight_files_in_model_folders": [
@@ -34,10 +34,44 @@
     }
   ],
   "checkpoint_inventory": {
-    "generated_at_utc": "2026-11-04T07:27:32.214017+00:00",
+    "generated_at_utc": "2026-11-09T05:26:38.760315+00:00",
     "scope": "Registered team disease NER exports; structural inspection only",
     "inference_executed": false,
     "checkpoints": [
+      {
+        "name": "pubmedbert_ncbi_seed42",
+        "reported_validation_f1": 0.8658764815970056,
+        "training_dataset_reported": "NCBI-disease-IOB, as reported by the pubmedbert_ce_s42_saved notebook export",
+        "directory": "NER_Integration/models/pubmedbert_ncbi_seed42",
+        "status": "files_present_not_load_tested",
+        "issues": [],
+        "weight_files": [
+          {
+            "file": "model.safetensors",
+            "bytes": 435599164,
+            "classifier_shapes": {
+              "classifier.bias": [
+                3
+              ],
+              "classifier.weight": [
+                3,
+                768
+              ]
+            }
+          }
+        ],
+        "git_lfs_pointers": [],
+        "checkpoint_load_verified": false,
+        "architecture": [
+          "BertForTokenClassification"
+        ],
+        "id2label": {
+          "0": "O",
+          "1": "B-Disease",
+          "2": "I-Disease"
+        },
+        "config_sha256": "8ec3fea81d770f38bb786e35477f87888f923efe6b62290bb89b8eb2555c80dd"
+      },
       {
         "name": "pubmedbert_lr3e-5_s2",
         "reported_validation_f1": 0.8788627935723115,

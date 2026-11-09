@@ -1,7 +1,5 @@
-The full BioBERT weights were found in the GitHub Desktop clone. They match the repository's recorded file hash. The integration uses BioBERT/BioBERT_BIORED/best_model, whose training metadata says NCBI Disease. It had the highest validation score among the three available BioBERT exports. Test scores were not used to choose it.
+The supplied ZIP contains the PubMedBERT seed42 export from `pubmedbert_ce_s42_saved` in the training notebook. The uncased tokenizer and all model weights loaded on CPU. The seed2 metrics in the repository refer to a separate run whose weights are still unavailable.
 
-The model loaded with no missing or unexpected weights. The 18 examples produced 24 disease mentions, and an offline rerun gave identical spans and scores. Actual NCBI development F1 is 86.03% and test F1 is 89.01%. Disease text lists matched the saved CSV for all 940 test sentences. All 43 automated checks passed.
+PubMedBERT scored 86.59% F1 on NCBI development data. On the 940 test sentences it scored 84.37% precision, 88.85% recall and 86.56% F1, matching the notebook export. The earlier BioBERT scored 86.03% development F1 and 89.01% test F1. Model selection uses development F1, so PubMedBERT is now the default when available.
 
-PubMedBERT has training code and scores, but no trained weights in either checked repository. Its notebook exports a model to the training owner's Colab Drive. Loading the base PubMedBERT model would not recover that trained checkpoint.
-
-The RE notebook does not save a trained checkpoint. Its inference function depends on the model kept in the training session. The input adapter was tested, but full RE inference needs exported model/tokenizer files and chemical spans. These files are missing from the checked repositories. Model training and a full NER/RE/QA pipeline were not rerun.
+All 43 integration checks passed. The 18 examples produced 25 disease mentions and gave identical results on an offline rerun. The RE handoff was checked. Full RE inference still needs its own model and chemical entities.

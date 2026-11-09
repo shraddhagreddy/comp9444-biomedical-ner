@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
-  "generated_at_utc": "2026-11-04T07:26:40.086305+00:00",
+  "generated_at_utc": "2026-11-09T05:23:54.012891+00:00",
   "prediction_status": "executed",
   "model": {
-    "model_id": "biobert_biored_export",
+    "model_id": "pubmedbert_ncbi_seed42",
     "revision": null,
-    "source_kind": "team_repository_checkpoint",
+    "source_kind": "team_supplied_checkpoint",
     "checkpoint_load_verified": true,
-    "training_dataset": "NCBI-disease-IOB, as reported by adjacent metrics.json; BIORED is an export/evaluation folder name",
+    "training_dataset": "NCBI-disease-IOB, as reported by the pubmedbert_ce_s42_saved notebook export",
     "id2label": {
       "0": "O",
       "1": "B-Disease",
@@ -25,7 +25,7 @@
     "overlap_policy": "whole_word_windows_choose_most_central_context_first_on_ties",
     "confidence_method": "mean_predicted_label_softmax_over_entity_word_first_subwords",
     "confidence_calibrated": false,
-    "tokenizer_do_lower_case": false,
+    "tokenizer_do_lower_case": true,
     "versions": {
       "torch": "2.8.0+cpu",
       "transformers": "4.57.6",
@@ -36,8 +36,8 @@
     "checkpoint_files": [
       {
         "file": "model.safetensors",
-        "bytes": 430911284,
-        "sha256": "837015d8562c4bc87216a42e85d2d221ed45fcfbbbaac7d86299c4be93939fcb",
+        "bytes": 435599164,
+        "sha256": "c9311cf79d7a82888d8cfee30d4b438227af2c2bf1a15e1b7d8cbc645746c277",
         "classifier_shapes": {
           "classifier.bias": [
             3
@@ -49,14 +49,14 @@
         }
       }
     ],
-    "config_sha256": "150586468481c5e699d830705e0aba0fc984a84375de2a3d475e2d5abe482134",
-    "team_model_name": "biobert_biored_export",
-    "metrics_file": "BioBERT/BioBERT_BIORED/metrics.json",
-    "reported_validation_f1": 0.8603491271820448,
-    "repository_revision": "895acf872a2a94432810d47748d4204a4d6062f1",
+    "config_sha256": "8ec3fea81d770f38bb786e35477f87888f923efe6b62290bb89b8eb2555c80dd",
+    "team_model_name": "pubmedbert_ncbi_seed42",
+    "metrics_file": "NER_Integration/ncbi_dev_evaluation.json",
+    "reported_validation_f1": 0.8658764815970056,
+    "repository_revision": null,
     "expected_weight_hash_verified": true,
     "selection_rule": "Highest reported NCBI validation F1 among complete registered exports; never use test F1 for selection. File availability is checked first and model loading must still succeed.",
-    "training_provenance": "repository_metadata_reported_not_retrained"
+    "training_provenance": "notebook_export_reported_not_retrained"
   },
   "offset_convention": "zero_based_start_inclusive_end_exclusive_unicode_codepoints",
   "purpose": "qualitative_demo_not_a_benchmark",
@@ -71,7 +71,7 @@
           "text": "lung cancer",
           "start": 31,
           "end": 42,
-          "confidence": 0.97217941
+          "confidence": 0.99291041
         }
       ],
       "window_count": 1,
@@ -87,7 +87,7 @@
           "text": "Type 2 diabetes mellitus",
           "start": 0,
           "end": 24,
-          "confidence": 0.96839428
+          "confidence": 0.97941187
         },
         {
           "entity_id": "E0002",
@@ -95,7 +95,7 @@
           "text": "hypertension",
           "start": 29,
           "end": 41,
-          "confidence": 0.99375099
+          "confidence": 0.99393809
         }
       ],
       "window_count": 1,
@@ -111,7 +111,7 @@
           "text": "breast cancer",
           "start": 40,
           "end": 53,
-          "confidence": 0.99427056
+          "confidence": 0.99494305
         },
         {
           "entity_id": "E0002",
@@ -119,7 +119,7 @@
           "text": "ovarian cancer",
           "start": 58,
           "end": 72,
-          "confidence": 0.99623907
+          "confidence": 0.99569491
         }
       ],
       "window_count": 1,
@@ -135,7 +135,7 @@
           "text": "Cystic fibrosis",
           "start": 0,
           "end": 15,
-          "confidence": 0.99926567
+          "confidence": 0.99773702
         }
       ],
       "window_count": 1,
@@ -151,7 +151,7 @@
           "text": "acute myeloid leukemia",
           "start": 33,
           "end": 55,
-          "confidence": 0.99736583
+          "confidence": 0.9978988
         },
         {
           "entity_id": "E0002",
@@ -159,7 +159,7 @@
           "text": "AML",
           "start": 57,
           "end": 60,
-          "confidence": 0.99609691
+          "confidence": 0.99778795
         }
       ],
       "window_count": 1,
@@ -175,7 +175,7 @@
           "text": "Alzheimer's disease",
           "start": 0,
           "end": 19,
-          "confidence": 0.99725291
+          "confidence": 0.9962603
         },
         {
           "entity_id": "E0002",
@@ -183,7 +183,7 @@
           "text": "Parkinson's disease",
           "start": 24,
           "end": 43,
-          "confidence": 0.9975061
+          "confidence": 0.99774145
         }
       ],
       "window_count": 1,
@@ -192,7 +192,16 @@
     {
       "sentence_id": "s007",
       "text": "No evidence of pneumonia was found on the chest radiograph.",
-      "entities": [],
+      "entities": [
+        {
+          "entity_id": "E0001",
+          "label": "Disease",
+          "text": "pneumonia",
+          "start": 15,
+          "end": 24,
+          "confidence": 0.98348719
+        }
+      ],
       "window_count": 1,
       "warnings": []
     },
@@ -206,7 +215,7 @@
           "text": "rheumatoid arthritis",
           "start": 15,
           "end": 35,
-          "confidence": 0.99843016
+          "confidence": 0.99830544
         }
       ],
       "window_count": 1,
@@ -222,7 +231,7 @@
           "text": "myocardial infarction",
           "start": 37,
           "end": 58,
-          "confidence": 0.99344429
+          "confidence": 0.99114451
         }
       ],
       "window_count": 1,
@@ -238,7 +247,7 @@
           "text": "Huntington disease",
           "start": 0,
           "end": 18,
-          "confidence": 0.99727312
+          "confidence": 0.99476522
         }
       ],
       "window_count": 1,
@@ -254,7 +263,7 @@
           "text": "non-small-cell lung cancer",
           "start": 14,
           "end": 40,
-          "confidence": 0.99858128
+          "confidence": 0.99738678
         }
       ],
       "window_count": 1,
@@ -270,7 +279,7 @@
           "text": "Crohn’s disease",
           "start": 0,
           "end": 15,
-          "confidence": 0.99864604
+          "confidence": 0.99662647
         },
         {
           "entity_id": "E0002",
@@ -278,7 +287,7 @@
           "text": "ankylosing spondylitis",
           "start": 33,
           "end": 55,
-          "confidence": 0.99925187
+          "confidence": 0.99886766
         }
       ],
       "window_count": 1,
@@ -294,7 +303,7 @@
           "text": "diffuse large B-cell lymphoma",
           "start": 18,
           "end": 47,
-          "confidence": 0.99182925
+          "confidence": 0.99612139
         }
       ],
       "window_count": 1,
@@ -310,7 +319,7 @@
           "text": "Asthma",
           "start": 0,
           "end": 6,
-          "confidence": 0.94126737
+          "confidence": 0.97298568
         },
         {
           "entity_id": "E0002",
@@ -318,7 +327,7 @@
           "text": "asthma",
           "start": 21,
           "end": 27,
-          "confidence": 0.97844529
+          "confidence": 0.96077466
         }
       ],
       "window_count": 1,
@@ -334,7 +343,7 @@
           "text": "multiple sclerosis",
           "start": 19,
           "end": 37,
-          "confidence": 0.99740341
+          "confidence": 0.99731654
         }
       ],
       "window_count": 1,
@@ -350,7 +359,7 @@
           "text": "Familial hypercholesterolemia",
           "start": 2,
           "end": 31,
-          "confidence": 0.99182266
+          "confidence": 0.99461591
         }
       ],
       "window_count": 1,
@@ -373,7 +382,7 @@
           "text": "Gaucher disease",
           "start": 21,
           "end": 36,
-          "confidence": 0.99728703
+          "confidence": 0.99741107
         },
         {
           "entity_id": "E0002",
@@ -381,7 +390,7 @@
           "text": "Fabry disease",
           "start": 38,
           "end": 51,
-          "confidence": 0.99809879
+          "confidence": 0.99758527
         },
         {
           "entity_id": "E0003",
@@ -389,7 +398,7 @@
           "text": "Niemann-Pick disease",
           "start": 57,
           "end": 77,
-          "confidence": 0.99901658
+          "confidence": 0.99875073
         }
       ],
       "window_count": 1,
