@@ -1,0 +1,5 @@
+method,correct,boundary,missed,false positive
+Baseline,2945.7,758.7,715.7,522.3
+MLM-BC5CDR,2948.3,690.7,781.0,463.0
+MLM-NCBI,2997.3,704.0,718.7,518.7
+Oracle,3809.0,376.7,234.3,386.0

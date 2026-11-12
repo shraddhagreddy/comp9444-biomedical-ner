@@ -1,0 +1,12 @@
+gold mention,baseline,MLM-BC5CDR,sentence,kind
+psychotic symptoms,boundary: psychotic,correct,"RESULTS : Of 292 subjects , 47.9 % of the subjects had a past history of psychotic symptoms and 13.0 % of the patients were having current psychotic symptoms .",fixed by adaptation
+hepatotoxicity,boundary: Drug-induced hepatotoxicity,correct,"Drug-induced hepatotoxicity is a common cause of acute hepatitis , and the recognition of the responsible drug may be difficult .",fixed by adaptation
+anxiety,boundary: anxiety and depression,correct,RESULTS : Both user groups exhibited significantly greater levels of anxiety and depression than nonusers .,fixed by adaptation
+depression,boundary: anxiety and depression,correct,RESULTS : Both user groups exhibited significantly greater levels of anxiety and depression than nonusers .,fixed by adaptation
+anxiety,boundary: anxiety and depression,correct,CONCLUSIONS : The increases in anxiety and depression are in line with previous observations in recreational ecstasy-polydrug users .,fixed by adaptation
+ulcers,boundary: stress ulcers,boundary: stress ulcers,Famotidine is a histamine H2-receptor antagonist used in inpatient settings for prevention of stress ulcers and is showing increasing popularity because of its low cost .,still wrong: boundary
+psychosis,boundary: methamphetamine psychosis,boundary: methamphetamine psychosis,The risk and associated factors of methamphetamine psychosis in methamphetamine-dependent patients in Malaysia .,still wrong: boundary
+pain,missed: -,missed: -,Spontaneous pain behaviors following the administration of CYP were observed .,still wrong: missed
+pain,missed: -,missed: -,RESULTS : Cyclophosphamide treatment increased the spontaneous pain behaviors scores .,still wrong: missed
+-,,false positive: sodium and volume depletion,"Thus , indomethacin by inhibition of prostaglandin synthesis may diminish the blood pressure maintaining effect of the stimulated renin-angiotensin system in sodium and volume depletion .",still wrong: false positive
+-,,false positive: methamphetamine-dependent,The risk and associated factors of methamphetamine psychosis in methamphetamine-dependent patients in Malaysia .,still wrong: false positive

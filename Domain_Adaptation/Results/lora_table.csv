@@ -1,0 +1,4 @@
+method,ncbi_test precision,ncbi_test recall,ncbi_test f1,bc5_test precision,bc5_test recall,bc5_test f1
+Full fine-tune PubMedBERT (baseline),0.8370 ± 0.0042,0.8858 ± 0.0086,0.8606 ± 0.0044,0.7036 ± 0.0233,0.6664 ± 0.0311,0.6835 ± 0.0078
+LoRA PubMedBERT (r=8),0.8328 ± 0.0066,0.8958 ± 0.0039,0.8632 ± 0.0048,0.6881 ± 0.0078,0.6878 ± 0.0117,0.6879 ± 0.0080
+LoRA Qwen2.5-0.5B (r=16),0.6352 ± 0.0089,0.7340 ± 0.0180,0.6808 ± 0.0028,0.4938 ± 0.0143,0.6005 ± 0.0192,0.5415 ± 0.0013

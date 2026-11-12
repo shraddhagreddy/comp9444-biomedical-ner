@@ -1,0 +1,5 @@
+measure,value %
+BC5CDR test words not in NCBI train vocabulary,18.6
+BC5CDR test disease words not in NCBI train vocabulary,42.0
+BC5CDR test disease words never inside an NCBI train disease mention,50.6
+BC5CDR test mentions (exact text) not in NCBI train mentions,88.8

@@ -1,0 +1,8 @@
+{
+  "zero_shot_bc5_f1": 0.6834682219906264,
+  "oracle_bc5_f1": 0.8458978867429212,
+  "gap_closed_percent": {
+    "MLM-BC5CDR": 5.946792032038546,
+    "MLM-NCBI control": 7.308974437903741
+  }
+}
